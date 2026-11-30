@@ -26,4 +26,4 @@ else
   gh release create "$TAG" dist/* --title "Clean Browser Extensions $TAG" --notes-file "$NOTES" --latest
 fi
 rm -f "$NOTES"
-echo "✅ 已發佈 $TAG：$(gh release view "$TAG" --json url -q .url)"
+echo "✅ 已發佈 ${TAG}：$(gh release view "$TAG" --json url -q .url)"
