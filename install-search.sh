@@ -49,7 +49,7 @@ main() {
 
   local TMP_DIR
   TMP_DIR="$(mktemp -d)"
-  trap 'rm -rf "$TMP_DIR"' EXIT
+  trap "rm -rf '$TMP_DIR'" EXIT
 
   mkdir -p "$SEARCH_DIR"
   local INSTALLED_JSON="$SEARCH_DIR/installed.json"
@@ -145,11 +145,20 @@ for folder, eid in EXTS:
     sites = ["site:" + h for h in mf.get("host_permissions", [])]
     if "site:<all_urls>" not in sites:
         sites.append("site:<all_urls>")  # 保持 activeTab + scripting 喺 Search 內可對任何頁面按需注入
+
+    # 同步一份乾淨未封裝來源資料夾（供 Search 內「Reload from its folder」按鈕隨時重載）
+    unpacked_root = os.path.expanduser("~/Downloads/Clean_Extensions")
+    os.makedirs(unpacked_root, exist_ok=True)
+    unpacked_src = os.path.join(unpacked_root, folder)
+    shutil.rmtree(unpacked_src, ignore_errors=True)
+    shutil.copytree(src, unpacked_src)
+
     entry = {
         "enabled": True,
         "permissions": perms + sites,
         "id": eid,
         "fromStore": False,
+        "source": unpacked_src,
         "name": mf.get("name", folder),
         "version": mf.get("version", "0"),
     }
