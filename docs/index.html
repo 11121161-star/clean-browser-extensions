@@ -100,8 +100,15 @@
       <h1>Clean Browser Extensions</h1>
       <p>專為 <strong>Search 瀏覽器（WebKit）</strong> 與 <strong>Chrome</strong> 打造嘅 <strong>0 常駐 RAM 純淨擴充功能套件</strong>。由零重寫取代原本 55+ MB 肥大商業插件，零追蹤、零廣告、零收費牆。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">📦 一鍵下載全部 6 隻插件 (.zip)</a>
+        <a class="btn btn-primary" href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/Clean_Extensions_All_6_v1.0.0.zip">📦 1-Click 下載全部 6 隻插件 (.zip)</a>
         <a class="btn btn-sec" href="https://github.com/11121161-star/clean-browser-extensions">💻 瀏覽 GitHub 原始碼</a>
+      </div>
+      <div style="margin:22px auto 0; max-width:740px; background:rgba(15,23,42,.9); border:1px solid #334155; border-radius:12px; padding:12px 14px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:12px; color:#94a3b8;">
+          <span>⚡ <strong>Search 瀏覽器（macOS）真・1 步極速安裝</strong>（貼落 Terminal 即自動裝齊 6 隻並重啟）</span>
+          <button id="copyCmd" style="background:#2563eb; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer;">📋 複製指令</button>
+        </div>
+        <code id="installCmd" style="display:block; overflow-x:auto; white-space:nowrap; padding:8px 10px; font-size:12px;">curl -sSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code>
       </div>
     </header>
 
@@ -129,7 +136,7 @@
           <div class="why"><strong>點解好用：</strong>避開 Search 瀏覽器唔支援 tabCapture 嘅限制，兩大平台開到 800% 一樣順。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/1_SwissKnife_Media_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/1_SwissKnife_Media">睇源碼</a>
         </div>
       </article>
@@ -149,7 +156,7 @@
           <div class="why"><strong>點解好用：</strong>自己直接影印貼落筆記簿，唔使經第三方網站轉手兼偷睇內容。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/2_Clean_Clipper_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/2_Clean_Clipper">睇源碼</a>
         </div>
       </article>
@@ -169,7 +176,7 @@
           <div class="why"><strong>點解好用：</strong>徹底剷走高危 debugger 同 cookies 權限，只留你真係會撳嘅開關掣。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/3_Clean_Web_Tweaks_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/3_Clean_Web_Tweaks">睇源碼</a>
         </div>
       </article>
@@ -189,7 +196,7 @@
           <div class="why"><strong>點解好用：</strong>由拖住成個行李箱去街，變成只帶銀包鎖匙出門，唔再食爆 RAM。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/4_Clean_Reader_Capture_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/4_Clean_Reader_Capture">睇源碼</a>
         </div>
       </article>
@@ -209,7 +216,7 @@
           <div class="why"><strong>點解好用：</strong>保留原版最好用嘅長截圖體驗，但完全無登入牆同廣告。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/5_GoFullPage_Pro_Clean_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/5_GoFullPage_Pro_Clean">睇源碼</a>
         </div>
       </article>
@@ -229,7 +236,7 @@
           <div class="why"><strong>點解好用：</strong>比原版細 99.7%，零 cookies 權限、零 saveai.net 收費牆、零憑證攔截。</div>
         </div>
         <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/6_Gemini_to_Obsidian_Pro_Clean_v1.0.0.zip">⬇️ 1-Click 下載</a>
           <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/6_Gemini_to_Obsidian_Pro_Clean">睇源碼</a>
         </div>
       </article>
@@ -246,5 +253,14 @@
 
     <footer>Built with Clean-Room Engineering by Antigravity · Hosted on GitHub Pages</footer>
   </div>
+  <script>
+    document.getElementById("copyCmd")?.addEventListener("click", async () => {
+      const cmd = document.getElementById("installCmd").textContent;
+      await navigator.clipboard.writeText(cmd);
+      const b = document.getElementById("copyCmd");
+      b.textContent = "✅ 已複製！";
+      setTimeout(() => { b.textContent = "📋 複製指令"; }, 2000);
+    });
+  </script>
 </body>
 </html>

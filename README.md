@@ -91,6 +91,8 @@
 2. 喺瀏覽器網址列輸入 `chrome://extensions`，開啟右上角 **「開發人員模式（Developer mode）」**。
 3. 撳左上角 **「載入未封裝項目（Load unpacked）」**，揀選你要用嘅插件資料夾即可。
 
-### 方法 B：Search 瀏覽器（macOS WebKit）
-1. 將插件資料夾複製到 `~/Library/Application Support/Search/Extensions/<extension_id>/`。
-2. 喺 `~/Library/Application Support/Search/Extensions/installed.json` 登記並重啟 Search 瀏覽器，Search 會自動產生 `.search-shim` 相容層。
+### 方法 B：Search 瀏覽器（macOS WebKit — 1 行指令極速安裝）
+喺 macOS Terminal 直接貼上呢一行指令，3 秒自動下載全部 6 隻插件、備份並更新 `installed.json` 同重啟 Search：
+```bash
+curl -sSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash
+```
