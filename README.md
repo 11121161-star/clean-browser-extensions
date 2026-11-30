@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">Clean Browser Extensions — 0 常駐 RAM 純淨擴充功能套件</h1>
 <p align="center">
-  <strong>專為 Search 瀏覽器（WebKit）與 Chrome 設計 · 6 隻合計僅 ~130 KB · 取代 55+ MB 臃腫商業插件</strong><br>
+  <strong>專為 Search 瀏覽器（WebKit）與 Chrome 設計 · 6 隻合計僅 ~116 KB · 取代 55+ MB 臃腫商業插件</strong><br>
   🌐 <a href="https://11121161-star.github.io/clean-browser-extensions/">GitHub Pages 互動介紹頁</a> ·
   📦 <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">最新 Release 下載</a>
 </p>
@@ -63,7 +63,7 @@
   - **支援內嵌滾動容器**：連 Gemini、Notion 等內部捲動頁面都可以完整擷取。
   - **獨立高清預覽分頁**：截完自動開預覽頁，一鍵 **下載 PNG 原圖**、**另存無邊距 PDF** 或 **複製圖片到剪貼簿**。
 
-### 6. 💎 AI Exporter Pro Clean v2.0（全平台 AI 對話匯出專精版）
+### 6. 💎 AI Exporter Pro Clean v2.1（全平台 AI 對話匯出專精版）
 - **資料夾**：`extensions/6_Gemini_to_Obsidian_Pro_Clean`（約 36 KB）
 - **取代舊插件**：`AI Exporter (12.26 MB)`、`匯出 Gemini 對話到 Obsidian (2.67 MB)`、`Perplexity 匯出器 (2.03 MB)`
 - **功能亮點**：
@@ -77,7 +77,7 @@
 
 | 項目 | 改造前（原本 Chrome 插件） | 改造後（本套件 6 隻純淨版） |
 |---|---|---|
-| **總體積** | 55+ MB | **~140 KB（瘦身 >99.7%）** |
+| **總體積** | 55+ MB | **~116 KB 源碼（zip 約 51 KB）** |
 | **常駐分頁 RAM** | 15 個 `<all_urls>` 每頁複製分身 | **0 MB 常駐 RAM（純 `activeTab`）** |
 | **高危權限** | `cookies`, `debugger`, `webRequest`, `tabCapture` | **全部移除** |
 | **商業追蹤 / 收費牆** | Amplitude, PostHog, `saveai.net`, `petasittek.com` | **零追蹤、零廣告、永久免費** |
@@ -94,5 +94,19 @@
 ### 方法 B：Search 瀏覽器（macOS WebKit — 1 行指令極速安裝）
 喺 macOS Terminal 直接貼上呢一行指令，3 秒自動下載全部 6 隻插件、備份並更新 `installed.json` 同重啟 Search：
 ```bash
-curl -sSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash
+curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash
 ```
+
+安裝腳本選項（`bash -s -- <選項>`）：`--version vX.Y.Z` 指定版本、`--no-restart` 唔重啟 Search、`--uninstall` 移除 6 隻插件。腳本會先備份 `installed.json`、核對 Release 內嘅 `SHA256SUMS.txt`，並拒絕安裝帶有常駐腳本或高危權限嘅插件。
+
+---
+
+## 🛠️ 開發與發佈
+
+```bash
+./scripts/build.sh        # node --check + 紅線檢查 + 打包 dist/*.zip（檔名不含版本號）+ SHA256SUMS.txt
+```
+
+Release 資產使用固定檔名（如 `1_SwissKnife_Media.zip`、`Clean_Extensions_All_6.zip`、`SHA256SUMS.txt`），所以 `releases/latest/download/<檔名>` 永遠指向最新版，網站同安裝腳本都用呢條直鏈。
+
+**紅線（`scripts/build.sh` 每次自動檢查）**：Manifest V3、只用 `activeTab` + `scripting`（按需加 `tabs` / `storage`）、禁止 `content_scripts` / background、禁止 `cookies` / `debugger` / `webRequest` / `tabCapture`。

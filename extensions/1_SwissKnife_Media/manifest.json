@@ -1,13 +1,21 @@
 {
   "manifest_version": 3,
   "name": "1. SwissKnife Media (800%音量・EQ・PIP・YT秒數字幕)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search (WebKit) 與 Chrome 雙平台相容，0 常駐 RAM：網頁直連 800% 音量、3段 EQ、子母畫面 PIP、倍速、YouTube 精確發佈秒數與一鍵抽字幕。",
-  "permissions": ["activeTab", "scripting", "tabs"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "SwissKnife Media",
-    "default_icon": { "128": "icon.png" }
+    "default_icon": {
+      "128": "icon.png"
+    }
   },
-  "icons": { "128": "icon.png" }
+  "icons": {
+    "128": "icon.png"
+  }
 }

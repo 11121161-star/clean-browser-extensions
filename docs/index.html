@@ -1,266 +1,568 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clean Browser Extensions — 0 常駐 RAM 純淨擴充功能套件 (zh-HK)</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --green: #10b981;
-      --purple: #8b5cf6;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 45%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero { text-align: center; margin-bottom: 48px; }
-    .hero img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 12px 40px rgba(59,130,246,.35); margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; font-size: 16px; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
-      text-decoration: none; transition: transform .15s, background .15s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #2563eb; }
-    .btn-sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-sec:hover { border-color: #60a5fa; }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px; margin: 36px 0 48px;
-    }
-    .stat {
-      background: rgba(30,41,59,.75); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; text-align: center;
-    }
-    .stat strong { display: block; font-size: 26px; color: #38bdf8; }
-    .stat span { font-size: 13px; color: var(--muted); }
-    .section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px; margin-bottom: 52px;
-    }
-    .card {
-      background: rgba(30,41,59,.85); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
-      justify-content: space-between; transition: border-color .2s, transform .2s;
-    }
-    .card:hover { border-color: #60a5fa; transform: translateY(-3px); }
-    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .card-head img { width: 42px; height: 42px; border-radius: 10px; }
-    .card-head h3 { font-size: 16px; font-weight: 700; }
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 600;
-      padding: 2px 8px; border-radius: 999px; margin-top: 3px;
-      background: rgba(16,185,129,.16); color: #34d399; border: 1px solid rgba(16,185,129,.35);
-    }
-    .replaces { font-size: 12px; color: #fbbf24; margin-bottom: 10px; }
-    .card ul { padding-left: 18px; color: #cbd5e1; font-size: 13.5px; margin-bottom: 16px; }
-    .card li { margin-bottom: 6px; }
-    .why {
-      font-size: 12.5px; color: #93c5fd; background: rgba(59,130,246,.1);
-      border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; margin-bottom: 14px;
-    }
-    .card-foot { display: flex; gap: 8px; }
-    .card-foot a {
-      flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; text-decoration: none;
-      background: #0f172a; color: var(--text); border: 1px solid var(--border);
-    }
-    .card-foot a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .install-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px;
-    }
-    .install-box ol { padding-left: 20px; color: #cbd5e1; font-size: 14px; }
-    .install-box li { margin-bottom: 10px; }
-    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: #38bdf8; }
-    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 48px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Browser Extensions — 6 隻 0 常駐 RAM 純淨插件（Search WebKit + Chrome MV3）</title>
+<meta name="description" content="6 隻 0 常駐分頁 RAM、零追蹤嘅瀏覽器插件：800% 音量、AI 對話匯出、全頁長截圖、劃詞翻譯。支援 macOS Search 瀏覽器同 Chrome Manifest V3，Search 一行指令安裝。">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Clean Browser Extensions — 0 常駐 RAM 純淨插件">
+<meta property="og:description" content="6 隻插件，只靠 activeTab + scripting，按需執行、用完即走。">
+<meta property="og:image" content="assets/AppIcon.png">
+<link rel="icon" href="assets/AppIcon.png">
+<style>
+:root{
+  --bg:#07080a; --bg2:#0d0f13; --s1:rgba(255,255,255,.035); --s2:rgba(255,255,255,.06);
+  --b:rgba(255,255,255,.09); --b2:rgba(255,255,255,.16);
+  --t:#f5f5f7; --m:#8b8d98; --m2:#5c5e69;
+  --ac:#7c83ff; --ac2:#a78bfa; --ok:#4ade80; --warn:#f59e0b; --bad:#fb7185;
+  --r:16px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang HK","Noto Sans HK","Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--t);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(800px 420px at 50% -80px,rgba(124,131,255,.22),transparent 70%),
+             radial-gradient(500px 300px at 90% 20%,rgba(167,139,250,.10),transparent 70%),
+             linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 56px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);background:rgba(7,8,10,.72);border-bottom:1px solid var(--b)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:26px;height:26px;border-radius:7px}
+.links{display:flex;gap:4px;font-size:13px;color:var(--m)}
+.links a{padding:6px 11px;border-radius:8px;transition:.15s}
+.links a:hover{color:var(--t);background:var(--s2)}
+@media(max-width:640px){.links a:not(.gh){display:none}}
+
+/* install bar */
+.install{margin:26px auto 0;max-width:820px;border:1px solid var(--b2);border-radius:14px;background:linear-gradient(180deg,rgba(124,131,255,.12),rgba(124,131,255,.03));overflow:hidden;box-shadow:0 0 0 1px rgba(124,131,255,.12),0 18px 60px -20px rgba(124,131,255,.45)}
+.install-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--b);font-size:13px}
+.install-h strong{font-weight:700}
+.install-h span{color:var(--m)}
+.install-b{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(0,0,0,.35)}
+.install-b code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-size:13px;color:#d7d9ff;scrollbar-width:none;user-select:all;-webkit-user-select:all}
+.install-b code::-webkit-scrollbar{display:none}
+.install-b code i{color:var(--m2);font-style:normal;user-select:none}
+.copy{flex:none;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13px;transition:.15s;display:flex;align-items:center;gap:6px}
+.copy:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.copy.ok{background:var(--ok);color:#052e12}
+.install-f{padding:8px 14px;font-size:12px;color:var(--m);border-top:1px solid var(--b);display:flex;gap:14px;flex-wrap:wrap}
+.install-f b{color:var(--t);font-weight:600}
+
+/* hero */
+.hero{text-align:center;padding:54px 0 34px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--m);border:1px solid var(--b);background:var(--s1);border-radius:99px;padding:5px 12px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+h1{font-size:clamp(34px,6.2vw,66px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:20px 0 16px}
+.grad{background:linear-gradient(120deg,#fff 10%,#b9bcff 45%,#c4b5fd 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:660px;margin:0 auto;color:var(--m);font-size:clamp(15px,2vw,18px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:650;font-size:14px;border:1px solid var(--b2);background:var(--s2);transition:.15s}
+.btn:hover{border-color:var(--ac);transform:translateY(-2px);background:rgba(124,131,255,.12)}
+.btn.p{background:var(--t);color:#0a0a0c;border-color:var(--t)}
+.btn.p:hover{background:#fff;box-shadow:0 8px 30px -8px rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:42px 0 0;border:1px solid var(--b);border-radius:var(--r);overflow:hidden;background:var(--b)}
+.stat{background:var(--bg2);padding:20px 12px}
+.stat b{display:block;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--m)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:70px 0 10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--ac2);font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;margin:8px 0 10px;line-height:1.15}
+.lead{color:var(--m);max-width:640px}
+
+/* RAM compare */
+.ram{margin-top:26px;border:1px solid var(--b);border-radius:20px;background:var(--bg2);padding:24px;display:grid;grid-template-columns:1fr 1.5fr;gap:28px}
+@media(max-width:820px){.ram{grid-template-columns:1fr}}
+.ctrl label{display:flex;justify-content:space-between;font-size:13px;color:var(--m);margin:14px 0 6px}
+.ctrl label b{color:var(--t);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:var(--s2);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.note{font-size:11.5px;color:var(--m2);margin-top:14px;line-height:1.55}
+.saved{font-size:13px;color:var(--m);margin-top:10px}
+.saved b{display:block;font-size:clamp(34px,5vw,50px);letter-spacing:-.03em;color:var(--ok);font-variant-numeric:tabular-nums;line-height:1.1}
+.bars{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.bar-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.bar-h span{color:var(--m)}
+.bar-h b{font-variant-numeric:tabular-nums}
+.track{height:34px;border-radius:10px;background:var(--s1);border:1px solid var(--b);overflow:hidden;position:relative}
+.fill{height:100%;width:0;border-radius:9px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fill.before{background:repeating-linear-gradient(115deg,rgba(251,113,133,.95) 0 10px,rgba(244,63,94,.8) 10px 20px)}
+.fill.after{background:linear-gradient(90deg,var(--ok),#86efac);min-width:3px}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px;min-height:14px}
+.dots i{width:7px;height:7px;border-radius:2px;background:rgba(251,113,133,.55)}
+.tabgrid{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tabgrid i{width:18px;height:12px;border-radius:3px;background:rgba(74,222,128,.5);border:1px solid rgba(74,222,128,.7)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.chip{border:1px solid var(--b);background:var(--s1);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--m);transition:.15s}
+.chip:hover{color:var(--t);border-color:var(--b2)}
+.chip[aria-pressed=true]{background:var(--t);color:#0a0a0c;border-color:var(--t);font-weight:650}
+.count{margin-left:auto;font-size:12px;color:var(--m2);align-self:center}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:18px}
+.card{border:1px solid var(--b);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));padding:22px;display:flex;flex-direction:column;gap:14px;transition:opacity .28s,transform .28s,border-color .2s;position:relative}
+.card:hover{border-color:var(--b2)}
+.card.hide{display:none}
+.card.fade{opacity:0;transform:scale(.97)}
+.ch{display:flex;gap:14px;align-items:center}
+.ch img{width:46px;height:46px;border-radius:12px;box-shadow:0 6px 20px -6px rgba(124,131,255,.5)}
+.ch h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11px;color:var(--m);border:1px solid var(--b);border-radius:6px;padding:1px 7px;background:var(--s1)}
+.tag.v{color:#c7caff;border-color:rgba(124,131,255,.4);background:rgba(124,131,255,.1)}
+.rep{font-size:12.5px;color:var(--m)}
+.rep b{color:#c9cbd6;font-weight:600}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#d4d5dd}
+.card li{padding-left:18px;position:relative}
+.card li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:2px;background:var(--ac)}
+
+/* preview "popup" window */
+.pv{border:1px solid var(--b2);border-radius:14px;background:#0a0b0e;overflow:hidden;box-shadow:0 18px 50px -24px #000}
+.pv-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--b);background:rgba(255,255,255,.03);font-size:11.5px;color:var(--m)}
+.pv-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+.pv-bar i:nth-child(2){background:#febc2e}.pv-bar i:nth-child(3){background:#28c840}
+.pv-bar span{margin-left:8px}
+.pv-b{padding:12px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;min-height:176px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row.sb{justify-content:space-between}
+.mini{border:1px solid var(--b);background:var(--s2);border-radius:8px;padding:5px 10px;font-size:12px;transition:.12s}
+.mini:hover{border-color:var(--ac)}
+.mini.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.mini:disabled{opacity:.5;cursor:default}
+.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ac)}
+.big.boost{color:var(--warn)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:46px}
+.eq i{flex:1;background:linear-gradient(180deg,var(--ac),rgba(124,131,255,.25));border-radius:3px 3px 0 0;transition:height .25s}
+.eq.boost i{background:linear-gradient(180deg,var(--warn),rgba(245,158,11,.25))}
+.out{background:#050608;border:1px solid var(--b);border-radius:8px;padding:9px 11px;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#b8bbd0;white-space:pre-wrap;min-height:84px;max-height:150px;overflow:auto}
+.out .k{color:#8b93ff}.out .s{color:#7ee0b4}
+.toast{font-size:11.5px;color:var(--ok);min-height:16px}
+.page{border:1px solid var(--b);border-radius:8px;padding:10px 12px;background:#fff;color:#1d1d1f;font-size:12px;line-height:1.5;transition:filter .3s;position:relative;overflow:hidden}
+.page.dark{filter:invert(.92) hue-rotate(180deg)}
+.page h5{font-size:13px;margin-bottom:3px}
+.page .img{height:26px;border-radius:5px;background:linear-gradient(90deg,#fda4af,#a5b4fc);margin:6px 0}
+.page.nosel{user-select:none;-webkit-user-select:none}
+.shot{display:flex;gap:12px;align-items:stretch}
+.sv{width:120px;flex:none;height:128px;border:1px solid var(--b2);border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(180deg,#1b1e29 0 16%,#252a3a 16% 34%,#1b1e29 34% 52%,#2a2f42 52% 70%,#1b1e29 70% 100%)}
+.sv .sticky{position:absolute;left:0;right:0;top:0;height:14px;background:rgba(124,131,255,.85);font-size:8px;display:flex;align-items:center;padding:0 5px;color:#fff;transition:opacity .2s}
+.sv .scan{position:absolute;left:0;right:0;height:36px;border:1.5px solid var(--ok);background:rgba(74,222,128,.14);top:0;border-radius:3px;opacity:0}
+.sv .scan.go{opacity:1;animation:scan 2.6s linear forwards}
+@keyframes scan{from{top:0}to{top:calc(100% - 36px)}}
+.res{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.tile{height:16px;border-radius:5px;background:var(--s2);border:1px solid var(--b);font-size:10px;display:flex;align-items:center;padding:0 7px;color:var(--m);opacity:.4;transition:.3s}
+.tile.done{opacity:1;color:#bbf7d0;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+.prog{height:5px;border-radius:9px;background:var(--s2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ok));transition:width .25s}
+.turns{display:flex;flex-direction:column;gap:5px}
+.turn{display:flex;gap:8px;align-items:center;border:1px solid var(--b);border-radius:8px;padding:5px 9px;background:var(--s1);font-size:12px}
+.turn small{color:var(--m)}
+.turn input{accent-color:var(--ac)}
+.foot{display:flex;gap:10px;margin-top:auto}
+.dl{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:11px;background:var(--t);color:#0a0a0c;font-weight:700;font-size:14px;transition:.15s}
+.dl:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(255,255,255,.45)}
+.src{padding:11px 16px;border-radius:11px;border:1px solid var(--b2);font-size:14px;color:var(--m);transition:.15s}
+.src:hover{color:var(--t);border-color:var(--ac)}
+
+/* install steps */
+.tabs{display:flex;gap:6px;margin:24px 0 14px;flex-wrap:wrap}
+.panel{display:none;border:1px solid var(--b);border-radius:18px;background:var(--bg2);padding:22px}
+.panel.on{display:block}
+ol.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+ol.steps li{counter-increment:s;padding-left:42px;position:relative;font-size:14.5px;color:#d4d5dd}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:9px;background:var(--s2);border:1px solid var(--b2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ac2)}
+.cmd{display:flex;align-items:center;gap:8px;border:1px solid var(--b);background:#050608;border-radius:10px;padding:8px 10px;margin-top:8px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-size:12.5px;color:#cfd2ff;scrollbar-width:none;user-select:all;-webkit-user-select:all}
+.cmd code::-webkit-scrollbar{display:none}
+.cmd button{border:1px solid var(--b2);background:var(--s2);border-radius:8px;padding:5px 10px;font-size:12px}
+.cmd button:hover{border-color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;color:var(--m);margin-top:6px}
+.kv b{color:var(--t);font-weight:600}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+@media(max-width:820px){.trust{grid-template-columns:1fr}}
+.tc{border:1px solid var(--b);border-radius:16px;padding:18px;background:var(--s1)}
+.tc h4{font-size:15px;margin:8px 0 4px}
+.tc p{font-size:13.5px;color:var(--m)}
+.tc .ic{font-size:22px}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px;border:1px solid var(--b);border-radius:14px;overflow:hidden;display:block;overflow-x:auto}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--b);text-align:center;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{color:var(--m);font-weight:600;background:var(--s1)}
+.tbl .y{color:var(--ok)}.tbl .n{color:var(--m2)}
+.tbl tr:last-child td{border-bottom:0}
+
+footer{margin-top:80px;border-top:1px solid var(--b);padding:28px 0 60px;color:var(--m2);font-size:13px;text-align:center}
+footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
+.reveal{opacity:0;transform:translateY(14px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+
+<nav>
   <div class="wrap">
-    <header class="hero">
-      <img src="assets/AppIcon.png" alt="Clean Browser Extensions">
-      <h1>Clean Browser Extensions</h1>
-      <p>專為 <strong>Search 瀏覽器（WebKit）</strong> 與 <strong>Chrome</strong> 打造嘅 <strong>0 常駐 RAM 純淨擴充功能套件</strong>。由零重寫取代原本 55+ MB 肥大商業插件，零追蹤、零廣告、零收費牆。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/Clean_Extensions_All_6_v1.0.0.zip">📦 1-Click 下載全部 6 隻插件 (.zip)</a>
-        <a class="btn btn-sec" href="https://github.com/11121161-star/clean-browser-extensions">💻 瀏覽 GitHub 原始碼</a>
-      </div>
-      <div style="margin:22px auto 0; max-width:740px; background:rgba(15,23,42,.9); border:1px solid #334155; border-radius:12px; padding:12px 14px; text-align:left;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:12px; color:#94a3b8;">
-          <span>⚡ <strong>Search 瀏覽器（macOS）真・1 步極速安裝</strong>（貼落 Terminal 即自動裝齊 6 隻並重啟）</span>
-          <button id="copyCmd" style="background:#2563eb; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer;">📋 複製指令</button>
-        </div>
-        <code id="installCmd" style="display:block; overflow-x:auto; white-space:nowrap; padding:8px 10px; font-size:12px;">curl -sSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code>
-      </div>
-    </header>
-
-    <section class="stats">
-      <div class="stat"><strong>~140 KB</strong><span>6 隻插件總體積（瘦身 &gt;99.7%）</span></div>
-      <div class="stat"><strong>0 MB</strong><span>閒置分頁常駐 RAM 消耗</span></div>
-      <div class="stat"><strong>19 → 6</strong><span>整合取代 19 隻舊版商業插件</span></div>
-      <div class="stat"><strong>100% 本地</strong><span>零 Cookies・零追蹤・零收費牆</span></div>
-    </section>
-
-    <h2 class="section-title">🧩 6 隻純淨擴充功能介紹（廣東話 zh-HK）</h2>
-    <section class="grid">
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-1.png" alt="SwissKnife Media">
-            <div><h3>1. SwissKnife Media</h3><span class="tag">20 KB · Search &amp; Chrome</span></div>
-          </div>
-          <div class="replaces">取代：Volume Master、Equalizer、PIP、DetailedTime、YT 字幕</div>
-          <ul>
-            <li>網頁直連 Web Audio <strong>800% 音量增益</strong>（免費解鎖原版課金上限）。</li>
-            <li>內置 3 段 EQ（原音 / 🎙️ 人聲 / 🎸 低音）與 1x–3x 影片倍速。</li>
-            <li>一鍵跨 Mac 全螢幕 <strong>子母畫面 PIP</strong>、本地讀取 YouTube 發佈秒數與複製字幕。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>避開 Search 瀏覽器唔支援 tabCapture 嘅限制，兩大平台開到 800% 一樣順。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/1_SwissKnife_Media_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/1_SwissKnife_Media">睇源碼</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-2.png" alt="Clean Clipper">
-            <div><h3>2. Clean Clipper &amp; AI Exporter</h3><span class="tag">20 KB · 零追蹤</span></div>
-          </div>
-          <div class="replaces">取代：Save To Obsidian、Obsidian/Notion 輕量剪藏</div>
-          <ul>
-            <li>自動識別網頁選取文字或對話內容，轉為附 YAML Frontmatter 嘅 Markdown。</li>
-            <li>一鍵經 <code>obsidian://new</code> 直入指定 Vault 與子資料夾。</li>
-            <li>同時支援下載 <code>.md</code> 檔案或一鍵複製剪貼簿。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>自己直接影印貼落筆記簿，唔使經第三方網站轉手兼偷睇內容。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/2_Clean_Clipper_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/2_Clean_Clipper">睇源碼</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-3.png" alt="Clean Web Tweaks">
-            <div><h3>3. Clean Web Tweaks</h3><span class="tag">20 KB · 免高危權限</span></div>
-          </div>
-          <div class="replaces">取代：Shortkeys、Custom Cursor、Stylus、Wayback Machine</div>
-          <ul>
-            <li>一鍵頁頂/頁底、解除右鍵與文字複製封鎖、強制切換網頁深色模式。</li>
-            <li>純本地 SVG 游標（霓虹箭嘴 / 貓掌 / 準星）與按網域儲存嘅專屬 CSS。</li>
-            <li>Wayback Machine 時光機一鍵查閱或即時備份網頁。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>徹底剷走高危 debugger 同 cookies 權限，只留你真係會撳嘅開關掣。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/3_Clean_Web_Tweaks_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/3_Clean_Web_Tweaks">睇源碼</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-4.png" alt="Clean Reader & Capture">
-            <div><h3>4. Clean Reader &amp; Capture</h3><span class="tag">20 KB · 極輕量</span></div>
-          </div>
-          <div class="replaces">取代：14.8MB 滑鼠翻譯器、Unpaywall、Video Downloaders</div>
-          <ul>
-            <li>按需劃詞翻譯網頁選取文字（繁體中文 / English / 日本語）。</li>
-            <li>自動偵測學術頁面 DOI，經 Unpaywall 開放 API 搵合法免費 PDF。</li>
-            <li>免 webRequest 拖慢網速，按需偵測頁面直連影片連結與快速截圖。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>由拖住成個行李箱去街，變成只帶銀包鎖匙出門，唔再食爆 RAM。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/4_Clean_Reader_Capture_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/4_Clean_Reader_Capture">睇源碼</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-5.png" alt="GoFullPage Pro Clean">
-            <div><h3>5. GoFullPage Pro Clean</h3><span class="tag">24 KB · PNG / PDF</span></div>
-          </div>
-          <div class="replaces">取代：GoFullPage、GoFullPage BETA</div>
-          <ul>
-            <li>第 2 頁起自動隱藏重疊 Fixed/Sticky 頂欄，支援 Gemini / Notion 內嵌捲動。</li>
-            <li>截完自動開獨立高清預覽分頁，支援原寸縮放檢視。</li>
-            <li>一鍵下載 <strong>PNG 原圖</strong>、<strong>無邊距 PDF</strong> 或直接複製圖片到剪貼簿。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>保留原版最好用嘅長截圖體驗，但完全無登入牆同廣告。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/5_GoFullPage_Pro_Clean_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/5_GoFullPage_Pro_Clean">睇源碼</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-head">
-            <img src="assets/icon-6.png" alt="AI Exporter Pro Clean v2">
-            <div><h3>6. AI Exporter Pro Clean v2</h3><span class="tag">36 KB · 全平台 AI</span></div>
-          </div>
-          <div class="replaces">取代：AI Exporter (12.26 MB)、匯出 Gemini、Perplexity 匯出器</div>
-          <ul>
-            <li>支援 <strong>Gemini / AI Studio / ChatGPT / Claude / Perplexity / DeepSeek / Grok / NotebookLM / Qwen / Kimi</strong>，可逐段勾選匯出。</li>
-            <li>高保真遞歸 Markdown 轉換：保留程式碼語言、表格、標題、清單與公式。</li>
-            <li>5 種一鍵匯出：<strong>Obsidian</strong>、<strong>靚排版白底 PDF</strong>、<strong>.md</strong>、<strong>.json</strong>、<strong>複製剪貼簿</strong>。</li>
-          </ul>
-          <div class="why"><strong>點解好用：</strong>比原版細 99.7%，零 cookies 權限、零 saveai.net 收費牆、零憑證攔截。</div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/download/v1.0.0/6_Gemini_to_Obsidian_Pro_Clean_v1.0.0.zip">⬇️ 1-Click 下載</a>
-          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/6_Gemini_to_Obsidian_Pro_Clean">睇源碼</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="install-box">
-      <h2 class="section-title">🚀 3 步安裝教學</h2>
-      <ol>
-        <li>撳上方按鈕去 <strong>GitHub Releases</strong> 下載並解壓 <code>Clean_Extensions_All_6_v1.0.0.zip</code>。</li>
-        <li><strong>Chrome / Brave / Edge</strong>：網址列輸入 <code>chrome://extensions</code> ➔ 開右上角「開發人員模式」➔ 撳「載入未封裝項目」揀入面任何一隻插件資料夾。</li>
-        <li><strong>Search 瀏覽器（macOS）</strong>：將插件放入 <code>~/Library/Application Support/Search/Extensions/</code> 並登記到 <code>installed.json</code>，重啟 Search 即可自動載入。</li>
-      </ol>
-    </section>
-
-    <footer>Built with Clean-Room Engineering by Antigravity · Hosted on GitHub Pages</footer>
+    <a class="brand" href="#top"><img src="assets/AppIcon.png" alt=""> Clean Extensions</a>
+    <div class="links">
+      <a href="#ram">RAM 對比</a><a href="#plugins">6 隻插件</a><a href="#install">安裝</a><a href="#trust">權限</a>
+      <a class="gh" href="https://github.com/11121161-star/clean-browser-extensions">GitHub ↗</a>
+    </div>
   </div>
-  <script>
-    document.getElementById("copyCmd")?.addEventListener("click", async () => {
-      const cmd = document.getElementById("installCmd").textContent;
-      await navigator.clipboard.writeText(cmd);
-      const b = document.getElementById("copyCmd");
-      b.textContent = "✅ 已複製！";
-      setTimeout(() => { b.textContent = "📋 複製指令"; }, 2000);
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <span class="pill"><i></i><span id="verBadge">6 隻插件 · Search (WebKit) + Chrome MV3</span></span>
+
+    <!-- ⚡ Search 瀏覽器 1 鍵安裝（頁面頂部） -->
+    <div class="install" id="topInstall">
+      <div class="install-h"><strong>⚡ Search 瀏覽器（macOS）1 鍵安裝</strong><span>貼入 Terminal，自動裝齊 6 隻並重啟</span></div>
+      <div class="install-b">
+        <code id="installCmd"><i>$ </i>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code>
+        <button class="copy" id="copyBtn" type="button" aria-label="複製安裝指令">📋 複製指令</button>
+      </div>
+      <div class="install-f"><span>✓ <b>備份</b> installed.json</span><span>✓ SHA256 校驗</span><span>✓ 可隨時 <b>--uninstall</b></span></div>
+    </div>
+
+    <h1><span class="grad">6 隻插件。<br>0 MB 常駐 RAM。</span></h1>
+    <p class="sub">全部只用 <code>activeTab</code> + <code>scripting</code>，撳先執行、用完即走。冇常駐 content script、冇 cookies / debugger / webRequest / tabCapture，同時相容 Search（WebKit）同 Chrome Manifest V3。</p>
+    <div class="cta">
+      <a class="btn p" id="dlAll" href="https://github.com/11121161-star/clean-browser-extensions/releases/latest/download/Clean_Extensions_All_6.zip">📦 1 下載齊 6 隻 (.zip)</a>
+      <a class="btn" href="#plugins">睇互動預覽 →</a>
+      <a class="btn" href="https://github.com/11121161-star/clean-browser-extensions">💻 GitHub 原始碼</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="0" data-suffix=" MB">0 MB</b><span>閒置分頁常駐 RAM</span></div>
+      <div class="stat"><b>~116 KB</b><span>6 隻源碼總體積（zip 約 51 KB）</span></div>
+      <div class="stat"><b>0</b><span>常駐 content script</span></div>
+      <div class="stat"><b>100%</b><span>本地運行 · 零追蹤</span></div>
+    </div>
+  </header>
+
+  <!-- RAM 對比 -->
+  <section id="ram" class="reveal">
+    <div class="eyebrow">Before / After</div>
+    <h2>開幾多個分頁，都唔會多食 RAM</h2>
+    <p class="lead">傳統插件靠常駐 content script，喺每個分頁各複製一份。呢套插件冇常駐腳本，所以分頁數目同佢哋無關。</p>
+    <div class="ram">
+      <div class="ctrl">
+        <label for="tabs">開啟分頁數目 <b id="tabsV">20</b></label>
+        <input id="tabs" type="range" min="1" max="60" value="20">
+        <label for="exts">舊式常駐插件數目 <b id="extsV">15</b></label>
+        <input id="exts" type="range" min="1" max="25" value="15">
+        <label for="per">每個分頁每隻約佔 MB <b id="perV">8</b></label>
+        <input id="per" type="range" min="2" max="20" value="8">
+        <div class="saved">理論上慳返<b id="saved">0 MB</b></div>
+        <p class="note">⚠️ 示意模型，非實測：舊式 = 插件數 × 分頁數 × 每分頁佔用（可自行調校）。新式 = 0（冇常駐腳本；撳掣先短暫注入，完即釋放）。實際請以 Activity Monitor / Chrome 工作管理員為準。</p>
+      </div>
+      <div class="bars">
+        <div>
+          <div class="bar-h"><span>🔴 舊式常駐插件</span><b id="beforeV">0 MB</b></div>
+          <div class="track"><div class="fill before" id="beforeF"></div></div>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="bar-h"><span>🟢 Clean Extensions</span><b id="afterV">0 MB</b></div>
+          <div class="track"><div class="fill after" id="afterF"></div></div>
+          <div class="tabgrid" id="tabgrid" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 插件 -->
+  <section id="plugins">
+    <div class="eyebrow reveal">6 Extensions</div>
+    <h2 class="reveal">揀你要嘅功能，即場試玩</h2>
+    <p class="lead reveal">每張卡都係可操作嘅示範（模擬真實 popup，唔會連到你嘅分頁）。撳下載直接攞最新 Release。</p>
+    <div class="filters" id="filters" role="group" aria-label="功能篩選"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 安裝 -->
+  <section id="install" class="reveal">
+    <div class="eyebrow">Install</div>
+    <h2>3 種安裝方法</h2>
+    <div class="tabs" id="itabs" role="tablist">
+      <button class="chip" role="tab" aria-pressed="true" data-p="p-search">🍎 Search（macOS）</button>
+      <button class="chip" role="tab" aria-pressed="false" data-p="p-chrome">🌐 Chrome / Brave / Edge</button>
+      <button class="chip" role="tab" aria-pressed="false" data-p="p-manual">🧰 手動</button>
+    </div>
+    <div class="panel on" id="p-search">
+      <ol class="steps">
+        <li>打開 <b>Terminal</b>，貼入下面指令（或用頁頂嘅複製掣）。
+          <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code><button type="button" data-copy>複製</button></div></li>
+        <li>腳本會下載 6 隻插件 → 校驗 SHA256 → 備份 <code>installed.json</code> → 寫入 <code>~/Library/Application Support/Search/Extensions/</code> → 重啟 Search。</li>
+        <li>想指定版本、唔重啟或者移除：
+          <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash -s -- --version v1.1.0 --no-restart</code><button type="button" data-copy>複製</button></div>
+          <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash -s -- --uninstall</code><button type="button" data-copy>複製</button></div></li>
+      </ol>
+    </div>
+    <div class="panel" id="p-chrome">
+      <ol class="steps">
+        <li>撳上方「下載齊 6 隻」，解壓。</li>
+        <li>網址列輸入 <code>chrome://extensions</code>，開右上角「開發人員模式」。</li>
+        <li>撳「載入未封裝項目」，逐隻揀入面嘅插件資料夾（每隻獨立，可只裝需要嘅）。</li>
+      </ol>
+    </div>
+    <div class="panel" id="p-manual">
+      <ol class="steps">
+        <li>每張卡嘅「下載」可單獨攞 1 隻 zip；解壓後放入 <code>~/Library/Application Support/Search/Extensions/&lt;id&gt;/</code>。</li>
+        <li>喺 <code>installed.json</code> 登記（<code>id</code>、<code>name</code>、<code>version</code>、<code>permissions</code>），重啟 Search。建議直接用 1 鍵腳本，佢會自動處理並備份。</li>
+        <li>校驗檔案：Release 附 <code>SHA256SUMS.txt</code>，可用 <code>shasum -a 256 -c SHA256SUMS.txt</code> 核對。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 權限透明 -->
+  <section id="trust" class="reveal">
+    <div class="eyebrow">Trust</div>
+    <h2>3 條紅線，每次發佈前自動檢查</h2>
+    <div class="trust">
+      <div class="tc"><div class="ic">🧊</div><h4>0 常駐 RAM</h4><p>冇 <code>content_scripts</code>、冇 background。撳 popup 先用 <code>scripting</code> 注入，完即釋放。</p></div>
+      <div class="tc"><div class="ic">🔒</div><h4>低權限</h4><p>全面禁止 <code>cookies</code> / <code>debugger</code> / <code>webRequest</code> / <code>tabCapture</code>。唔偷睇登入憑證。</p></div>
+      <div class="tc"><div class="ic">🧩</div><h4>雙平台</h4><p>macOS Search（WebKit）同 Chrome Manifest V3 同一份代碼，Web Audio 取代 tabCapture 做 800% 音量。</p></div>
+    </div>
+    <table class="tbl" id="permTbl" aria-label="各插件權限一覽"></table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Clean Browser Extensions · MIT 風格開源 · <a href="https://github.com/11121161-star/clean-browser-extensions">GitHub</a> · <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">Releases</a><br>
+  <span style="color:var(--m2)">Hosted on GitHub Pages</span></div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const REPO = "11121161-star/clean-browser-extensions";
+const REL = `https://github.com/${REPO}/releases/latest/download/`;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ---------- 複製 ---------- */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (_) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select(); let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove(); return ok;
+  }
+}
+const cmdText = () => $("#installCmd").textContent.replace(/^\$\s*/, "").trim();
+$("#copyBtn").addEventListener("click", async (e) => {
+  const b = e.currentTarget; const ok = await copyText(cmdText());
+  b.classList.toggle("ok", ok); b.textContent = ok ? "✅ 已複製！" : "⚠️ 請手動揀選複製";
+  setTimeout(() => { b.classList.remove("ok"); b.textContent = "📋 複製指令"; }, 2000);
+});
+$$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const ok = await copyText($("code", b.parentElement).textContent.trim());
+  const t = b.textContent; b.textContent = ok ? "✅" : "⚠️"; setTimeout(() => (b.textContent = t), 1600);
+}));
+
+/* ---------- 最新版本徽章（失敗就保持靜態文字） ---------- */
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+  if (j && j.tag_name) $("#verBadge").textContent = `最新 Release ${j.tag_name} · Search (WebKit) + Chrome MV3`;
+}).catch(() => {});
+
+/* ---------- RAM 對比動畫 ---------- */
+const fmt = (mb) => (mb >= 1024 ? (mb / 1024).toFixed(mb >= 10240 ? 0 : 1) + " GB" : Math.round(mb) + " MB");
+const animNum = (el, to, ms = 900) => {
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (reduce) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+function renderRam(animate = true) {
+  const tabs = +$("#tabs").value, exts = +$("#exts").value, per = +$("#per").value;
+  $("#tabsV").textContent = tabs; $("#extsV").textContent = exts; $("#perV").textContent = per;
+  const before = tabs * exts * per, maxB = 60 * 25 * 20;
+  $("#beforeF").style.width = Math.max(4, (before / maxB) * 100) + "%";
+  $("#afterF").style.width = "0%";
+  animNum($("#beforeV"), before); animNum($("#saved"), before); $("#afterV").textContent = "0 MB";
+  const d = $("#dots"); d.textContent = "";
+  const n = Math.min(before / per, 420);
+  for (let i = 0; i < n; i++) d.appendChild(document.createElement("i"));
+  const g = $("#tabgrid"); g.textContent = "";
+  for (let i = 0; i < tabs; i++) g.appendChild(document.createElement("i"));
+}
+["tabs", "exts", "per"].forEach((id) => $("#" + id).addEventListener("input", () => renderRam()));
+let ramDone = false;
+new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting && !ramDone) { ramDone = true; renderRam(); o.disconnect(); } }), { threshold: .25 }).observe($("#ram"));
+
+/* ---------- 插件資料 ---------- */
+const P = [
+  { id: 1, file: "1_SwissKnife_Media", name: "SwissKnife Media", ver: "1.1.0", kb: "16 KB", tags: ["media"], rep: "Volume Master、Equalizer、PIP、DetailedTime、YT 字幕",
+    b: ["網頁直連 Web Audio <b>800% 音量</b>，加限幅器防爆音。", "3 段 EQ（原音 / 人聲 / 低音）+ 1x–3x 倍速。", "一鍵 PIP；本地讀 YouTube 發佈秒數同複製字幕（換片後都啱）。"], perms: ["tabs"] },
+  { id: 2, file: "2_Clean_Clipper", name: "Clean Clipper & AI Exporter", ver: "1.1.0", kb: "17 KB", tags: ["clip", "ai"], rep: "Save To Obsidian、Obsidian / Notion 輕量剪藏",
+    b: ["選取內容 / AI 對話 / 網頁全文 → 乾淨 Markdown（標題、清單、程式碼、表格、公式）。", "一鍵 <code>obsidian://new</code> 直入 Vault，過長自動改下載 .md。", "YAML Frontmatter 自動轉義，唔會爆格式。"], perms: ["storage"] },
+  { id: 3, file: "3_Clean_Web_Tweaks", name: "Clean Web Tweaks", ver: "1.1.0", kb: "12 KB", tags: ["tools"], rep: "Shortkeys、Custom Cursor、Stylus、Wayback Machine",
+    b: ["頁頂 / 頁底（支援內嵌捲動頁面）、解鎖右鍵同複製、強制深色模式。", "本地 SVG 游標同按網域儲存嘅專屬 CSS。", "Wayback Machine 一鍵查閱 / 即時備份。"], perms: ["storage"] },
+  { id: 4, file: "4_Clean_Reader_Capture", name: "Clean Reader & Capture", ver: "1.1.0", kb: "16 KB", tags: ["read", "shot"], rep: "滑鼠翻譯器、Unpaywall、Video Downloaders",
+    b: ["劃詞翻譯（含 iframe 內選取）：繁中 / English / 日本語。", "偵測 DOI → Unpaywall 搵合法免費 PDF。", "全頁長截圖（限速 + 超長頁自動分段）同頁面直連影片偵測。"], perms: ["tabs"] },
+  { id: 5, file: "5_GoFullPage_Pro_Clean", name: "GoFullPage Pro Clean", ver: "1.1.0", kb: "22 KB", tags: ["shot"], rep: "GoFullPage、GoFullPage BETA",
+    b: ["保留頂欄、隱藏浮動列後重影底圖，拼出無重影長圖；支援內嵌捲動。", "超長頁自動分段（避開 Canvas 上限）、IndexedDB 暫存（冇 10MB 限制）。", "預覽頁一鍵 PNG、PDF、複製圖片；失敗必定還原頁面。"], perms: ["tabs"] },
+  { id: 6, file: "6_Gemini_to_Obsidian_Pro_Clean", name: "AI Exporter Pro Clean", ver: "2.1.0", kb: "32 KB", tags: ["ai", "clip"], rep: "AI Exporter、匯出 Gemini、Perplexity 匯出器",
+    b: ["<b>Gemini / ChatGPT / Claude / Perplexity / DeepSeek / Grok / AI Studio / NotebookLM</b> 等，逐段勾選。", "遞歸 Markdown：保留程式碼語言、表格、清單、LaTeX 公式。", "5 種匯出：Obsidian、PDF、.md、.json、複製。"], perms: ["storage", "tabs"] }
+];
+const FILTERS = [["all", "全部"], ["media", "🔊 影音"], ["clip", "📝 剪藏"], ["ai", "🤖 AI 對話"], ["shot", "📸 截圖"], ["read", "🌐 閱讀翻譯"], ["tools", "🛠️ 網頁工具"]];
+
+/* ---------- 互動預覽 ---------- */
+const barHtml = (title) => `<div class="pv"><div class="pv-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="pv-b">`;
+const PV = {
+  1(el) {
+    el.innerHTML = barHtml("SwissKnife Media") + `
+      <div class="row sb"><span>音量增益</span><span class="big" data-v>100%</span></div>
+      <input type="range" min="0" max="800" step="10" value="100" aria-label="音量增益">
+      <div class="eq" data-eq></div>
+      <div class="row"><button class="mini on" data-e="default">原音</button><button class="mini" data-e="voice">🎙️ 人聲</button><button class="mini" data-e="bass">🎸 低音</button>
+        <span style="flex:1"></span>${[1, 1.5, 2, 3].map((s) => `<button class="mini ${s === 1 ? "on" : ""}" data-s="${s}">${s}x</button>`).join("")}</div>
+      <div class="toast"></div></div></div>`;
+    const sl = $("input", el), v = $("[data-v]", el), eq = $("[data-eq]", el), t = $(".toast", el);
+    eq.innerHTML = "<i></i>".repeat(14); const bars = $$("i", eq);
+    let mode = "default";
+    const shape = { default: (i) => .55, voice: (i) => 1 - Math.abs(i - 6) / 9, bass: (i) => 1 - i / 17 };
+    const draw = () => { const n = +sl.value; v.textContent = n + "%"; v.classList.toggle("boost", n > 100); eq.classList.toggle("boost", n > 100);
+      bars.forEach((b, i) => { const base = shape[mode](i); const wob = reduce ? 0 : Math.random() * .12; b.style.height = Math.max(6, Math.min(100, (.15 + base * .5 + wob) * 100 * (.35 + n / 800 * .75))) + "%"; }); };
+    sl.addEventListener("input", () => { draw(); t.textContent = +sl.value > 100 ? `⚡ 已增益至 ${sl.value}%（限幅器防爆音）` : ""; });
+    $$("[data-e]", el).forEach((b) => b.addEventListener("click", () => { mode = b.dataset.e; $$("[data-e]", el).forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+    $$("[data-s]", el).forEach((b) => b.addEventListener("click", () => { $$("[data-s]", el).forEach((x) => x.classList.toggle("on", x === b)); t.textContent = `已設為 ${b.dataset.s}x 倍速`; }));
+    draw(); if (!reduce) setInterval(() => { if (!document.hidden) draw(); }, 420);
+  },
+  2(el) {
+    el.innerHTML = barHtml("Clean Clipper") + `
+      <div class="page" style="font-size:11.5px"><h5>為何要 0 常駐 RAM？</h5>每個分頁都複製一份腳本，<b>20 個分頁 × 15 隻插件</b>就係 300 個分身。</div>
+      <div class="row"><button class="mini on" data-go>✂️ 轉成 Markdown</button><button class="mini" data-o>🟣 Obsidian</button><button class="mini" data-d>💾 .md</button></div>
+      <div class="out" data-out></div><div class="toast"></div></div></div>`;
+    const out = $("[data-out]", el), t = $(".toast", el);
+    const md = `<span class="k">---</span>\n<span class="k">title:</span> <span class="s">"為何要 0 常駐 RAM？"</span>\n<span class="k">created:</span> <span class="s">"2026/11/30"</span>\n<span class="k">---</span>\n\n# 為何要 0 常駐 RAM？\n\n每個分頁都複製一份腳本，**20 個分頁 × 15 隻插件**就係 300 個分身。`;
+    let run = 0;
+    const type = async () => { const id = ++run; out.innerHTML = ""; if (reduce) { out.innerHTML = md; return; }
+      const tmp = document.createElement("div"); tmp.innerHTML = md; const plain = md; let i = 0;
+      while (i <= plain.length && id === run) { let j = i; if (plain[i] === "<") j = plain.indexOf(">", i); i = Math.min(plain.length + 1, j + 2); out.innerHTML = plain.slice(0, i) + (i < plain.length ? "▍" : ""); await sleep(12); }
+      if (id === run) out.innerHTML = plain; };
+    $("[data-go]", el).addEventListener("click", () => { type(); t.textContent = "✅ 已轉成乾淨 Markdown"; });
+    $("[data-o]", el).addEventListener("click", () => (t.textContent = "🟣 示範：會開啟 obsidian://new?…（內容過長自動改下載）"));
+    $("[data-d]", el).addEventListener("click", () => (t.textContent = "💾 示範：下載 為何要_0_常駐_RAM.md"));
+    type();
+  },
+  3(el) {
+    el.innerHTML = barHtml("Clean Web Tweaks") + `
+      <div class="page" data-pg><h5>示範網頁</h5>撳下面掣試吓效果。呢段文字<b>可否揀選複製</b>？<div class="img"></div></div>
+      <div class="row"><button class="mini" data-dk>🌙 深色</button><button class="mini" data-lock>🔒 封鎖複製</button><span style="flex:1"></span>
+        <button class="mini on" data-c="">預設</button><button class="mini" data-c="crosshair">🎯 準星</button><button class="mini" data-c="neon">🔷 霓虹</button></div>
+      <div class="row"><button class="mini" data-wb>🕰️ Wayback</button><button class="mini" data-top>⬆️ 頁頂</button></div><div class="toast"></div></div></div>`;
+    const pg = $("[data-pg]", el), t = $(".toast", el); let locked = false;
+    const neon = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 2l19 10-8 2-3 9z' fill='%2338bdf8' stroke='%230f172a' stroke-width='2'/></svg>") 2 2, auto`;
+    $("[data-dk]", el).addEventListener("click", (e) => { const on = pg.classList.toggle("dark"); e.currentTarget.classList.toggle("on", on); t.textContent = on ? "🌙 已開啟強制深色模式" : "☀️ 已關閉"; });
+    const lock = $("[data-lock]", el);
+    lock.addEventListener("click", () => { locked = !locked; pg.classList.toggle("nosel", locked); lock.textContent = locked ? "🔓 解鎖複製" : "🔒 封鎖複製"; lock.classList.toggle("on", !locked); t.textContent = locked ? "網頁封鎖咗複製（試吓揀字）" : "🔓 已解鎖右鍵選單與文字複製！"; });
+    $$("[data-c]", el).forEach((b) => b.addEventListener("click", () => { $$("[data-c]", el).forEach((x) => x.classList.toggle("on", x === b)); const c = b.dataset.c; pg.style.cursor = c === "neon" ? neon : c || ""; t.textContent = "🖱️ 游標已切換"; }));
+    $("[data-wb]", el).addEventListener("click", () => (t.textContent = "🕰️ 示範：開啟 web.archive.org/web/*/當前網址"));
+    $("[data-top]", el).addEventListener("click", () => (t.textContent = "⬆️ 示範：平滑捲動到頁頂（支援內嵌捲動容器）"));
+  },
+  4(el) {
+    el.innerHTML = barHtml("Clean Reader & Capture") + `
+      <div class="page" style="font-size:12px">"Zero-resident extensions keep every tab light."</div>
+      <div class="row"><span style="color:var(--m)">譯成</span>${[["zh-HK", "繁中"], ["en", "English"], ["ja", "日本語"]].map(([k, l], i) => `<button class="mini ${i ? "" : "on"}" data-l="${k}">${l}</button>`).join("")}<button class="mini" data-tr>🔤 翻譯</button></div>
+      <div class="out" data-out style="min-height:40px">（撳「翻譯」）</div>
+      <div class="row"><button class="mini" data-doi>🔓 搵免費論文 PDF</button><button class="mini" data-vid>🎬 偵測影片</button></div><div class="toast"></div></div></div>`;
+    const T = { "zh-HK": "零常駐擴充功能令每個分頁都保持輕盈。", en: "Zero-resident extensions keep every tab light.", ja: "常駐ゼロの拡張機能で、すべてのタブが軽いまま。" };
+    let lang = "zh-HK"; const out = $("[data-out]", el), t = $(".toast", el);
+    $$("[data-l]", el).forEach((b) => b.addEventListener("click", () => { lang = b.dataset.l; $$("[data-l]", el).forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("[data-tr]", el).addEventListener("click", () => { out.textContent = T[lang]; t.textContent = "✅ 翻譯完成（示範；真實版經 translate.googleapis.com）"; });
+    $("[data-doi]", el).addEventListener("click", () => { out.textContent = "DOI 10.1234/example → 示範：搵到免費 OA PDF（Unpaywall）"; t.textContent = "🎉 示範結果"; });
+    $("[data-vid]", el).addEventListener("click", () => { out.textContent = "🎬 媒體 1: https://example.com/clip.mp4（示範）\n（blob 串流影片建議用 JDownloader）"; t.textContent = "🎬 示範結果"; });
+  },
+  5(el) {
+    el.innerHTML = barHtml("GoFullPage Pro Clean") + `
+      <div class="shot"><div class="sv"><div class="sticky" data-st>STICKY 頂欄</div><div class="scan" data-scan></div></div>
+        <div class="res"><div class="tile" data-t="1">段 1 · 12000px</div><div class="tile" data-t="2">段 2 · 12000px</div><div class="tile" data-t="3">段 3 · 餘下</div><div class="prog"><i data-p></i></div></div></div>
+      <div class="row"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked data-hf style="accent-color:var(--ac)">自動隱藏重疊頂欄</label><span style="flex:1"></span><button class="mini on" data-go>📜 開始長截圖</button></div>
+      <div class="toast"></div></div></div>`;
+    const sc = $("[data-scan]", el), p = $("[data-p]", el), t = $(".toast", el), st = $("[data-st]", el), hf = $("[data-hf]", el), go = $("[data-go]", el);
+    hf.addEventListener("change", () => (st.style.opacity = hf.checked ? 1 : 1));
+    go.addEventListener("click", async () => {
+      go.disabled = true; $$(".tile", el).forEach((x) => x.classList.remove("done")); p.style.width = "0"; sc.classList.remove("go"); void sc.offsetWidth; sc.classList.add("go");
+      t.textContent = "擷取中…（每秒 ≤2 幀，避開瀏覽器限速）";
+      const n = reduce ? 1 : 26; for (let i = 1; i <= n; i++) { p.style.width = (i / n) * 90 + "%"; if (i === 6) $("[data-t='1']", el).classList.add("done"); if (i === 14) $("[data-t='2']", el).classList.add("done"); await sleep(reduce ? 0 : 100); }
+      $("[data-t='3']", el).classList.add("done"); $("[data-t='1']", el).classList.add("done"); $("[data-t='2']", el).classList.add("done"); p.style.width = "100%";
+      st.style.opacity = hf.checked ? ".25" : "1"; t.textContent = hf.checked ? "✅ 完成：頂欄只保留一次，浮動列已隱藏重影" : "✅ 完成（頂欄會重複出現）"; go.disabled = false; sc.classList.remove("go");
     });
-  </script>
+  },
+  6(el) {
+    const plats = ["Gemini", "ChatGPT", "Claude", "Perplexity", "DeepSeek", "Grok"];
+    el.innerHTML = barHtml("AI Exporter Pro Clean") + `
+      <div class="row">${plats.map((x, i) => `<button class="mini ${i ? "" : "on"}" data-pl="${x}">${x}</button>`).join("")}</div>
+      <div class="turns" data-turns></div>
+      <div class="row"><button class="mini" data-x="Obsidian">🟣 Obsidian</button><button class="mini" data-x="PDF">📄 PDF</button><button class="mini" data-x=".md">💾 .md</button><button class="mini" data-x=".json">🧾 .json</button><button class="mini" data-x="剪貼簿">📋 複製</button></div>
+      <div class="toast"></div></div></div>`;
+    let pl = "Gemini"; const tu = $("[data-turns]", el), t = $(".toast", el);
+    const draw = () => { tu.innerHTML = [["User", "點樣令擴充功能 0 常駐 RAM？"], [pl, "只用 activeTab + scripting，撳掣先注入…"], ["User", "咁 Search 瀏覽器行唔行得？"]]
+      .map(([r, x], i) => `<label class="turn"><input type="checkbox" ${i < 2 ? "checked" : ""}><small>[${r}]</small><span>${x}</span></label>`).join(""); };
+    $$("[data-pl]", el).forEach((b) => b.addEventListener("click", () => { pl = b.dataset.pl; $$("[data-pl]", el).forEach((x) => x.classList.toggle("on", x === b)); draw(); t.textContent = `已偵測平台：${pl}`; }));
+    $$("[data-x]", el).forEach((b) => b.addEventListener("click", () => { const n = $$("input:checked", tu).length; t.textContent = n ? `✅ 示範：已匯出 ${n} 段 → ${b.dataset.x}` : "請至少勾選 1 段對話"; }));
+    draw();
+  }
+};
+
+/* ---------- 渲染卡片 / 篩選 ---------- */
+const grid = $("#grid");
+P.forEach((p) => {
+  const a = document.createElement("article"); a.className = "card"; a.dataset.tags = p.tags.join(" ");
+  a.innerHTML = `<div class="ch"><img src="assets/icon-${p.id}.png" alt=""><div><h3>${p.id}. ${p.name}</h3><div class="meta"><span class="tag v">v${p.ver}</span><span class="tag">${p.kb}</span><span class="tag">0 常駐 RAM</span></div></div></div>
+    <div class="rep">取代：<b>${p.rep}</b></div><ul>${p.b.map((x) => `<li>${x}</li>`).join("")}</ul><div class="pvhost"></div>
+    <div class="foot"><a class="dl" href="${REL}${p.file}.zip" download>⬇️ 下載 .zip</a><a class="src" href="https://github.com/${REPO}/tree/main/extensions/${p.file}">源碼</a></div>`;
+  grid.appendChild(a); PV[p.id]($(".pvhost", a));
+});
+const fl = $("#filters");
+FILTERS.forEach(([k, l], i) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = l; b.dataset.k = k; b.setAttribute("aria-pressed", i === 0); fl.appendChild(b); });
+const cnt = document.createElement("span"); cnt.className = "count"; fl.appendChild(cnt);
+function applyFilter(k) {
+  let n = 0; $$(".chip[data-k]", fl).forEach((c) => c.setAttribute("aria-pressed", c.dataset.k === k));
+  $$(".card", grid).forEach((c) => {
+    const show = k === "all" || c.dataset.tags.split(" ").includes(k); if (show) n++;
+    if (show === !c.classList.contains("hide")) return;
+    if (show) { c.classList.remove("hide"); c.classList.add("fade"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove("fade"))); }
+    else { c.classList.add("fade"); setTimeout(() => { if (c.classList.contains("fade")) c.classList.add("hide"); }, reduce ? 0 : 260); }
+  });
+  cnt.textContent = `顯示 ${n} / ${P.length} 隻`;
+}
+fl.addEventListener("click", (e) => { const c = e.target.closest(".chip[data-k]"); if (c) applyFilter(c.dataset.k); });
+applyFilter("all");
+
+/* ---------- 安裝分頁 ---------- */
+$("#itabs").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (!b) return;
+  $$("#itabs .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); $$(".panel").forEach((p) => p.classList.toggle("on", p.id === b.dataset.p)); });
+
+/* ---------- 權限表 ---------- */
+const base = ["activeTab", "scripting"], extra = ["tabs", "storage"];
+const banned = ["cookies", "debugger", "webRequest", "tabCapture", "content_scripts", "background"];
+$("#permTbl").innerHTML = `<thead><tr><th>插件</th>${base.concat(extra).map((x) => `<th>${x}</th>`).join("")}${banned.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>` +
+  P.map((p) => `<tr><td>${p.id}. ${p.name}</td>${base.map(() => `<td class="y">✓</td>`).join("")}${extra.map((x) => `<td class="${p.perms.includes(x) ? "y" : "n"}">${p.perms.includes(x) ? "✓" : "–"}</td>`).join("")}${banned.map(() => `<td class="n">✕</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+/* ---------- 捲動顯示 ---------- */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".reveal").forEach((x) => io.observe(x));
+})();
+</script>
 </body>
 </html>
