@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "2. Clean Clipper & AI Exporter (Obsidian / Markdown)",
+  "version": "1.0.0",
+  "description": "零追蹤、0 常駐 RAM：一鍵將 Gemini、Perplexity、ChatGPT、Claude 對話或任何網頁選取內容轉成乾淨 Markdown，直入 Obsidian 或下載 .md。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clean Clipper & AI Exporter",
+    "default_icon": { "128": "icon.png" }
+  },
+  "icons": { "128": "icon.png" }
+}

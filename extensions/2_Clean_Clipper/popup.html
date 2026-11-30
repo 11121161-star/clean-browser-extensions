@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>Clean Clipper</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#7c3aed; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:330px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; }
+    .badge { font-size:10px; background:rgba(124,58,237,.2); color:#c4b5fd; padding:2px 6px; border-radius:999px; border:1px solid rgba(124,58,237,.45); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    input { width:100%; background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:6px; padding:6px 8px; font-size:12px; margin-bottom:6px; }
+    .row { display:flex; gap:6px; margin-top:6px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:7px 6px; font-size:12px; font-weight:600; cursor:pointer; }
+    .btn:hover { border-color:#8b5cf6; background:#1e1b4b; }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn-primary:hover { background:#6d28d9; }
+    .preview { font-size:11px; color:var(--muted); max-height:90px; overflow-y:auto; white-space:pre-wrap; background:#0f172a; padding:6px; border-radius:6px; border:1px solid var(--border); }
+    .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">📝 Clean Clipper &amp; AI Exporter</div>
+    <span class="badge">零追蹤</span>
+  </div>
+
+  <div class="card">
+    <div class="label">Obsidian Vault 設定 (可留空自動用預設庫)</div>
+    <input id="vault" type="text" placeholder="Vault 名稱，例如: local notes">
+    <input id="folder" type="text" placeholder="子資料夾 (選填)，例如: Clippings/">
+    <div class="row">
+      <button id="btnObs" class="btn btn-primary">📥 存入 Obsidian</button>
+      <button id="btnDl" class="btn">💾 下載 .md</button>
+      <button id="btnCopy" class="btn">📋 複製 MD</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">偵測模式：<span id="modeText">準備中...</span></div>
+    <div id="preview" class="preview">撳上面按鈕即刻提取當前 AI 對話或網頁內容。</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

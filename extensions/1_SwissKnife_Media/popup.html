@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>SwissKnife Media</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#3b82f6; --boost:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; user-select:none; }
+    body { width:340px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; }
+    .badge { font-size:10px; background:rgba(16,185,129,.18); color:#34d399; padding:2px 6px; border-radius:999px; border:1px solid rgba(16,185,129,.4); }
+    .vol { font-size:22px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .vol.boosted { color:var(--boost); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; display:flex; justify-content:space-between; }
+    input[type="range"] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    .row { display:flex; gap:4px; margin-top:6px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 4px; font-size:11px; font-weight:600; cursor:pointer; }
+    .btn:hover, .btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .yt-box { font-size:11px; color:#fbbf24; margin-top:6px; padding:6px 8px; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.3); border-radius:6px; display:none; user-select:text; }
+    .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title"><span>🔊 SwissKnife Media</span><span class="badge">Search &amp; Chrome</span></div>
+    <div id="volText" class="vol">100%</div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>音量增益 (0%–800% 網頁直連)</span><span>鍵盤 0–8 / ⬅️➡️</span></div>
+    <input id="volSlider" type="range" min="0" max="800" step="10" value="100" autofocus>
+    <div class="row">
+      <button class="btn preset-vol" data-vol="0">0%</button>
+      <button class="btn preset-vol active" data-vol="100">100%</button>
+      <button class="btn preset-vol" data-vol="200">200%</button>
+      <button class="btn preset-vol" data-vol="400">400%</button>
+      <button class="btn preset-vol" data-vol="600">600%</button>
+      <button class="btn preset-vol" data-vol="800">800%</button>
+    </div>
+    <div class="row">
+      <button class="btn preset-eq active" data-eq="default">原音</button>
+      <button class="btn preset-eq" data-eq="voice">🎙️ 人聲增強</button>
+      <button class="btn preset-eq" data-eq="bass">🎸 低音增強</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>📺 子母畫面 (PIP) &amp; 倍速控制</span></div>
+    <div class="row">
+      <button id="btnPip" class="btn">🖼️ 切換 PIP</button>
+      <button class="btn btn-spd" data-spd="1">1x</button>
+      <button class="btn btn-spd" data-spd="1.5">1.5x</button>
+      <button class="btn btn-spd" data-spd="2">2x</button>
+      <button class="btn btn-spd" data-spd="3">3x</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>▶️ YouTube 專用工具</span></div>
+    <div class="row">
+      <button id="btnYtTime" class="btn">⏱️ 精確發佈秒數</button>
+      <button id="btnYtSub" class="btn">📄 複製影片字幕</button>
+    </div>
+    <div id="ytBox" class="yt-box"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

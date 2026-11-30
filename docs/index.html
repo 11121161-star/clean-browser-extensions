@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Browser Extensions — 0 常駐 RAM 純淨擴充功能套件 (zh-HK)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
+    .hero { text-align: center; margin-bottom: 48px; }
+    .hero img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 12px 40px rgba(59,130,246,.35); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; font-size: 16px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; transition: transform .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-sec:hover { border-color: #60a5fa; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px; margin: 36px 0 48px;
+    }
+    .stat {
+      background: rgba(30,41,59,.75); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 26px; color: #38bdf8; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px; margin-bottom: 52px;
+    }
+    .card {
+      background: rgba(30,41,59,.85); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
+      justify-content: space-between; transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #60a5fa; transform: translateY(-3px); }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .card-head img { width: 42px; height: 42px; border-radius: 10px; }
+    .card-head h3 { font-size: 16px; font-weight: 700; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; margin-top: 3px;
+      background: rgba(16,185,129,.16); color: #34d399; border: 1px solid rgba(16,185,129,.35);
+    }
+    .replaces { font-size: 12px; color: #fbbf24; margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: #cbd5e1; font-size: 13.5px; margin-bottom: 16px; }
+    .card li { margin-bottom: 6px; }
+    .why {
+      font-size: 12.5px; color: #93c5fd; background: rgba(59,130,246,.1);
+      border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; margin-bottom: 14px;
+    }
+    .card-foot { display: flex; gap: 8px; }
+    .card-foot a {
+      flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; text-decoration: none;
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    }
+    .card-foot a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .install-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .install-box ol { padding-left: 20px; color: #cbd5e1; font-size: 14px; }
+    .install-box li { margin-bottom: 10px; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: #38bdf8; }
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 48px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="assets/AppIcon.png" alt="Clean Browser Extensions">
+      <h1>Clean Browser Extensions</h1>
+      <p>專為 <strong>Search 瀏覽器（WebKit）</strong> 與 <strong>Chrome</strong> 打造嘅 <strong>0 常駐 RAM 純淨擴充功能套件</strong>。由零重寫取代原本 55+ MB 肥大商業插件，零追蹤、零廣告、零收費牆。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">📦 一鍵下載全部 6 隻插件 (.zip)</a>
+        <a class="btn btn-sec" href="https://github.com/11121161-star/clean-browser-extensions">💻 瀏覽 GitHub 原始碼</a>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><strong>~140 KB</strong><span>6 隻插件總體積（瘦身 &gt;99.7%）</span></div>
+      <div class="stat"><strong>0 MB</strong><span>閒置分頁常駐 RAM 消耗</span></div>
+      <div class="stat"><strong>19 → 6</strong><span>整合取代 19 隻舊版商業插件</span></div>
+      <div class="stat"><strong>100% 本地</strong><span>零 Cookies・零追蹤・零收費牆</span></div>
+    </section>
+
+    <h2 class="section-title">🧩 6 隻純淨擴充功能介紹（廣東話 zh-HK）</h2>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-1.png" alt="SwissKnife Media">
+            <div><h3>1. SwissKnife Media</h3><span class="tag">20 KB · Search &amp; Chrome</span></div>
+          </div>
+          <div class="replaces">取代：Volume Master、Equalizer、PIP、DetailedTime、YT 字幕</div>
+          <ul>
+            <li>網頁直連 Web Audio <strong>800% 音量增益</strong>（免費解鎖原版課金上限）。</li>
+            <li>內置 3 段 EQ（原音 / 🎙️ 人聲 / 🎸 低音）與 1x–3x 影片倍速。</li>
+            <li>一鍵跨 Mac 全螢幕 <strong>子母畫面 PIP</strong>、本地讀取 YouTube 發佈秒數與複製字幕。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>避開 Search 瀏覽器唔支援 tabCapture 嘅限制，兩大平台開到 800% 一樣順。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/1_SwissKnife_Media">睇源碼</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-2.png" alt="Clean Clipper">
+            <div><h3>2. Clean Clipper &amp; AI Exporter</h3><span class="tag">20 KB · 零追蹤</span></div>
+          </div>
+          <div class="replaces">取代：Save To Obsidian、Obsidian/Notion 輕量剪藏</div>
+          <ul>
+            <li>自動識別網頁選取文字或對話內容，轉為附 YAML Frontmatter 嘅 Markdown。</li>
+            <li>一鍵經 <code>obsidian://new</code> 直入指定 Vault 與子資料夾。</li>
+            <li>同時支援下載 <code>.md</code> 檔案或一鍵複製剪貼簿。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>自己直接影印貼落筆記簿，唔使經第三方網站轉手兼偷睇內容。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/2_Clean_Clipper">睇源碼</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-3.png" alt="Clean Web Tweaks">
+            <div><h3>3. Clean Web Tweaks</h3><span class="tag">20 KB · 免高危權限</span></div>
+          </div>
+          <div class="replaces">取代：Shortkeys、Custom Cursor、Stylus、Wayback Machine</div>
+          <ul>
+            <li>一鍵頁頂/頁底、解除右鍵與文字複製封鎖、強制切換網頁深色模式。</li>
+            <li>純本地 SVG 游標（霓虹箭嘴 / 貓掌 / 準星）與按網域儲存嘅專屬 CSS。</li>
+            <li>Wayback Machine 時光機一鍵查閱或即時備份網頁。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>徹底剷走高危 debugger 同 cookies 權限，只留你真係會撳嘅開關掣。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/3_Clean_Web_Tweaks">睇源碼</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-4.png" alt="Clean Reader & Capture">
+            <div><h3>4. Clean Reader &amp; Capture</h3><span class="tag">20 KB · 極輕量</span></div>
+          </div>
+          <div class="replaces">取代：14.8MB 滑鼠翻譯器、Unpaywall、Video Downloaders</div>
+          <ul>
+            <li>按需劃詞翻譯網頁選取文字（繁體中文 / English / 日本語）。</li>
+            <li>自動偵測學術頁面 DOI，經 Unpaywall 開放 API 搵合法免費 PDF。</li>
+            <li>免 webRequest 拖慢網速，按需偵測頁面直連影片連結與快速截圖。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>由拖住成個行李箱去街，變成只帶銀包鎖匙出門，唔再食爆 RAM。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/4_Clean_Reader_Capture">睇源碼</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-5.png" alt="GoFullPage Pro Clean">
+            <div><h3>5. GoFullPage Pro Clean</h3><span class="tag">24 KB · PNG / PDF</span></div>
+          </div>
+          <div class="replaces">取代：GoFullPage、GoFullPage BETA</div>
+          <ul>
+            <li>第 2 頁起自動隱藏重疊 Fixed/Sticky 頂欄，支援 Gemini / Notion 內嵌捲動。</li>
+            <li>截完自動開獨立高清預覽分頁，支援原寸縮放檢視。</li>
+            <li>一鍵下載 <strong>PNG 原圖</strong>、<strong>無邊距 PDF</strong> 或直接複製圖片到剪貼簿。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>保留原版最好用嘅長截圖體驗，但完全無登入牆同廣告。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/5_GoFullPage_Pro_Clean">睇源碼</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-head">
+            <img src="assets/icon-6.png" alt="AI Exporter Pro Clean v2">
+            <div><h3>6. AI Exporter Pro Clean v2</h3><span class="tag">36 KB · 全平台 AI</span></div>
+          </div>
+          <div class="replaces">取代：AI Exporter (12.26 MB)、匯出 Gemini、Perplexity 匯出器</div>
+          <ul>
+            <li>支援 <strong>Gemini / AI Studio / ChatGPT / Claude / Perplexity / DeepSeek / Grok / NotebookLM / Qwen / Kimi</strong>，可逐段勾選匯出。</li>
+            <li>高保真遞歸 Markdown 轉換：保留程式碼語言、表格、標題、清單與公式。</li>
+            <li>5 種一鍵匯出：<strong>Obsidian</strong>、<strong>靚排版白底 PDF</strong>、<strong>.md</strong>、<strong>.json</strong>、<strong>複製剪貼簿</strong>。</li>
+          </ul>
+          <div class="why"><strong>點解好用：</strong>比原版細 99.7%，零 cookies 權限、零 saveai.net 收費牆、零憑證攔截。</div>
+        </div>
+        <div class="card-foot">
+          <a href="https://github.com/11121161-star/clean-browser-extensions/releases/latest">下載 .zip</a>
+          <a href="https://github.com/11121161-star/clean-browser-extensions/tree/main/extensions/6_Gemini_to_Obsidian_Pro_Clean">睇源碼</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="install-box">
+      <h2 class="section-title">🚀 3 步安裝教學</h2>
+      <ol>
+        <li>撳上方按鈕去 <strong>GitHub Releases</strong> 下載並解壓 <code>Clean_Extensions_All_6_v1.0.0.zip</code>。</li>
+        <li><strong>Chrome / Brave / Edge</strong>：網址列輸入 <code>chrome://extensions</code> ➔ 開右上角「開發人員模式」➔ 撳「載入未封裝項目」揀入面任何一隻插件資料夾。</li>
+        <li><strong>Search 瀏覽器（macOS）</strong>：將插件放入 <code>~/Library/Application Support/Search/Extensions/</code> 並登記到 <code>installed.json</code>，重啟 Search 即可自動載入。</li>
+      </ol>
+    </section>
+
+    <footer>Built with Clean-Room Engineering by Antigravity · Hosted on GitHub Pages</footer>
+  </div>
+</body>
+</html>

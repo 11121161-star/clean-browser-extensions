@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "3. Clean Web Tweaks (CSS・游標・解鎖複製・時光機)",
+  "version": "1.0.0",
+  "description": "免 debugger / webRequest 高危權限、0 常駐 RAM：自訂網站 CSS、純本地游標切換、解鎖右鍵複製、移除遮罩、Wayback Machine 一鍵備份與查閱。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clean Web Tweaks",
+    "default_icon": { "128": "icon.png" }
+  },
+  "icons": { "128": "icon.png" }
+}

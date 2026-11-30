@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "4. Clean Reader & Capture (長截圖・翻譯・免費論文・抓片)",
+  "version": "1.0.0",
+  "description": "零追蹤、0 常駐 RAM：純本地全頁長截圖、一鍵翻譯選取文字、Unpaywall 免費論文 PDF 搜尋、頁面影片連結偵測。",
+  "permissions": ["activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://api.oadoi.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clean Reader & Capture",
+    "default_icon": { "128": "icon.png" }
+  },
+  "icons": { "128": "icon.png" }
+}

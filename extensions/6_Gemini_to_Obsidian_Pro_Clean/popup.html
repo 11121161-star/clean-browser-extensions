@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>AI Exporter Pro Clean</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#7c3aed; --blue:#2563eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:360px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; }
+    .badge { font-size:10px; background:rgba(124,58,237,.22); color:#c4b5fd; padding:2px 7px; border-radius:999px; border:1px solid rgba(124,58,237,.45); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+    input[type="text"] { width:100%; background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 8px; font-size:11px; margin-bottom:5px; }
+    .row { display:flex; gap:5px; margin-top:5px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px 4px; font-size:11px; font-weight:600; cursor:pointer; }
+    .btn:hover { border-color:#a78bfa; background:#1e1b4b; }
+    .btn-obs { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn-obs:hover { background:#6d28d9; }
+    .btn-pdf { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .btn-pdf:hover { background:#1d4ed8; }
+    .mini-link { color:#60a5fa; cursor:pointer; font-size:10px; text-decoration:underline; margin-left:6px; }
+    .turns-list { max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; }
+    .turn-item { display:flex; align-items:flex-start; gap:6px; background:#0f172a; border:1px solid var(--border); border-radius:6px; padding:5px 7px; font-size:11px; cursor:pointer; }
+    .turn-item input { margin-top:2px; accent-color:var(--accent); }
+    .turn-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; color:#cbd5e1; }
+    .turn-role { font-weight:700; color:#a78bfa; margin-right:4px; }
+    .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">💎 AI Exporter Pro Clean v2</div>
+    <span id="platformBadge" class="badge">掃描中...</span>
+  </div>
+
+  <div class="card">
+    <div class="label">
+      <span>🎯 勾選要匯出嘅對話 (<span id="countLabel">0</span>)</span>
+      <span><span id="selAll" class="mini-link">全選</span><span id="selNone" class="mini-link">全不選</span></span>
+    </div>
+    <div id="turnsList" class="turns-list">正在解析當前 AI 對話...</div>
+  </div>
+
+  <div class="card">
+    <div class="label"><span>⚙️ Obsidian 設定（PDF / MD / JSON 無需填寫）</span></div>
+    <input id="vault" type="text" placeholder="Obsidian Vault 名稱 (留空自動用當前 Vault)">
+    <div class="row" style="margin-top:0;">
+      <input id="folder" type="text" placeholder="子資料夾 (例如: AI_Chats/)">
+      <input id="tags" type="text" value="ai-chat" placeholder="標籤 (逗號分隔)">
+    </div>
+    <div class="row">
+      <button id="btnObs" class="btn btn-obs">📥 Obsidian</button>
+      <button id="btnPdf" class="btn btn-pdf">📄 靚排版 PDF</button>
+    </div>
+    <div class="row">
+      <button id="btnMd" class="btn">💾 下載 .md</button>
+      <button id="btnJson" class="btn">🧾 下載 .json</button>
+      <button id="btnCopy" class="btn">📋 複製 MD</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>Clean Web Tweaks</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#0ea5e9; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:340px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; }
+    .badge { font-size:10px; background:rgba(14,165,233,.2); color:#38bdf8; padding:2px 6px; border-radius:999px; border:1px solid rgba(14,165,233,.4); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    .row { display:flex; gap:5px; margin-top:5px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 4px; font-size:11px; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+    textarea { width:100%; height:72px; background:#0f172a; color:#e2e8f0; border:1px solid var(--border); border-radius:6px; padding:6px; font-family:ui-monospace,SFMono-Regular,monospace; font-size:11px; resize:vertical; }
+    .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">⚡ Clean Web Tweaks</div>
+    <span class="badge">免高危權限</span>
+  </div>
+
+  <div class="card">
+    <div class="label">⚡ 快捷操作（取代 Shortkeys）</div>
+    <div class="row">
+      <button id="btnTop" class="btn">⬆️ 頁頂</button>
+      <button id="btnBot" class="btn">⬇️ 頁底</button>
+      <button id="btnUnlock" class="btn">🔓 解鎖複製</button>
+      <button id="btnDark" class="btn">🌙 強制深色</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">🖱️ 純本地游標（取代 Custom Cursor）</div>
+    <div class="row">
+      <button class="btn btn-cur" data-cur="default">預設</button>
+      <button class="btn btn-cur" data-cur="neon">✨ 霓虹箭嘴</button>
+      <button class="btn btn-cur" data-cur="cat">🐱 貓掌</button>
+      <button class="btn btn-cur" data-cur="cross">🎯 準星</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">🎨 專屬網站 CSS（取代 Stylus）— <span id="hostLabel">...</span></div>
+    <textarea id="cssInput" placeholder="例如：body { font-size: 18px !important; }"></textarea>
+    <div class="row">
+      <button id="btnApplyCss" class="btn">✅ 套用並儲存 CSS</button>
+      <button id="btnClearCss" class="btn">🗑️ 清除</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">🏛️ Wayback Machine 時光機（免 cookies 權限）</div>
+    <div class="row">
+      <button id="btnWbView" class="btn">🔍 查閱歷史快照</button>
+      <button id="btnWbSave" class="btn">💾 立即備份此頁</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

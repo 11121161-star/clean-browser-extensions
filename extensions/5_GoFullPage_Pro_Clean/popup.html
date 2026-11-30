@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>GoFullPage Pro Clean</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#2563eb; }
+    * { box-sizing:border-box; margin:0; padding:0; user-select:none; }
+    body { width:310px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:14px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .title { font-size:14px; font-weight:700; }
+    .badge { font-size:10px; background:rgba(37,99,235,.2); color:#60a5fa; padding:2px 7px; border-radius:999px; border:1px solid rgba(37,99,235,.4); }
+    .btn { width:100%; background:var(--accent); color:#fff; border:none; border-radius:8px; padding:10px; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:8px; }
+    .btn:hover { background:#1d4ed8; }
+    .btn:disabled { opacity:.55; cursor:wait; }
+    .btn-sec { background:var(--card); border:1px solid var(--border); color:var(--text); font-size:12px; padding:8px; }
+    .btn-sec:hover { border-color:#60a5fa; background:#1e293b; }
+    .opt { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); margin-bottom:10px; cursor:pointer; }
+    .bar-wrap { width:100%; height:8px; background:var(--card); border-radius:99px; overflow:hidden; display:none; margin:8px 0; }
+    .bar { height:100%; width:0%; background:linear-gradient(90deg, #3b82f6, #10b981); transition:width .2s; }
+    .status { font-size:11px; color:#34d399; text-align:center; min-height:16px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">📸 GoFullPage Pro Clean</div>
+    <span class="badge">PNG / PDF</span>
+  </div>
+
+  <label class="opt">
+    <input id="hideFixed" type="checkbox" checked>
+    <span>第 2 頁起自動隱藏重疊頂欄 (Fixed/Sticky)</span>
+  </label>
+
+  <button id="btnFull" class="btn">📜 開始全頁長截圖並開啟預覽</button>
+  <button id="btnVis" class="btn btn-sec">🖼️ 僅截取當前可見畫面</button>
+
+  <div id="barWrap" class="bar-wrap"><div id="bar" class="bar"></div></div>
+  <div id="status" class="status">準備就緒（0 常駐 RAM）</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

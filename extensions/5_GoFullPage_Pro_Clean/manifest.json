@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "5. GoFullPage Pro Clean (全頁長截圖・自動隱藏頂欄・PNG/PDF)",
+  "version": "1.0.0",
+  "description": "零追蹤、0 常駐 RAM 嘅 GoFullPage 專精重製版：自動隱藏重疊 Sticky/Fixed 頂欄、支援內嵌滾動容器、獨立預覽頁一鍵下載 PNG、另存 PDF 或複製圖片。",
+  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GoFullPage Pro Clean",
+    "default_icon": { "128": "icon.png" }
+  },
+  "icons": { "128": "icon.png" }
+}
