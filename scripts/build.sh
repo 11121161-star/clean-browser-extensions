@@ -21,7 +21,9 @@ for p in sorted(glob.glob("extensions/*/manifest.json")):
     if perms & banned: bad.append((p, "禁止權限：" + ", ".join(sorted(perms & banned))))
     for need in ("activeTab", "scripting"):
         if need not in perms: bad.append((p, "缺少 " + need))
-    print("  ✓ %-52s v%s  %s" % (p.split("/")[1], m["version"], sorted(perms)))
+    opt = sorted(m.get("optional_host_permissions", []))
+    print("  ✓ %-52s v%s  %s%s" % (p.split("/")[1], m["version"], sorted(perms),
+          ("  +opt:" + ",".join(opt)) if opt else ""))
 if bad:
     for p, why in bad: print("  ✗", p, why)
     sys.exit(1)

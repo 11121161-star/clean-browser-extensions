@@ -420,8 +420,8 @@ const P = [
     b: ["劃詞翻譯（含 iframe 內選取）：繁中 / English / 日本語。", "偵測 DOI → Unpaywall 搵合法免費 PDF。", "全頁長截圖（限速 + 超長頁自動分段）同頁面直連影片偵測。"], perms: ["tabs"] },
   { id: 5, file: "5_GoFullPage_Pro_Clean", name: "GoFullPage Pro Clean", ver: "1.1.0", kb: "22 KB", tags: ["shot"], rep: "GoFullPage、GoFullPage BETA",
     b: ["保留頂欄、隱藏浮動列後重影底圖，拼出無重影長圖；支援內嵌捲動。", "超長頁自動分段（避開 Canvas 上限）、IndexedDB 暫存（冇 10MB 限制）。", "預覽頁一鍵 PNG、PDF、複製圖片；失敗必定還原頁面。"], perms: ["tabs"] },
-  { id: 6, file: "6_Gemini_to_Obsidian_Pro_Clean", name: "AI Exporter Pro Clean", ver: "2.2.0", kb: "32 KB", tags: ["ai", "clip"], rep: "AI Exporter、匯出 Gemini、Perplexity 匯出器",
-    b: ["<b>Gemini / ChatGPT / Claude / Perplexity / DeepSeek / Grok / AI Studio / NotebookLM</b> 等，逐段勾選。", "遞歸 Markdown：保留程式碼語言、表格、清單、LaTeX 公式。", "5 種匯出：Obsidian、PDF、.md、.json、複製。", "濾走追問 / 評分列等介面雜訊；Gemini Canvas 圖表留佔位，唔會靜默丟失。"], perms: ["storage", "tabs"] }
+  { id: 6, file: "6_Gemini_to_Obsidian_Pro_Clean", name: "AI Exporter Pro Clean", ver: "2.3.0", kb: "35 KB", tags: ["ai", "clip"], rep: "AI Exporter、匯出 Gemini、Perplexity 匯出器",
+    b: ["<b>Gemini / ChatGPT / Claude / Perplexity / DeepSeek / Grok / AI Studio / NotebookLM</b> 等，逐段勾選。", "遞歸 Markdown：保留程式碼語言、表格、清單、LaTeX 公式。", "5 種匯出：Obsidian、PDF、.md、.json、複製。", "濾走追問 / 評分列等介面雜訊；Gemini Canvas 圖表留佔位，唔會靜默丟失。", "可選 Obsidian Local REST API 直寫入 Vault：無長度上限（中文經 <code>obsidian://</code> 會脹約 7.4 倍，兩三段就爆），按需授權、popup 一關即釋放。"], perms: ["storage", "tabs"] }
 ];
 const FILTERS = [["all", "全部"], ["media", "🔊 影音"], ["clip", "📝 剪藏"], ["ai", "🤖 AI 對話"], ["shot", "📸 截圖"], ["read", "🌐 閱讀翻譯"], ["tools", "🛠️ 網頁工具"]];
 

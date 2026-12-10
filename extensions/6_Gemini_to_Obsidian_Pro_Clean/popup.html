@@ -26,6 +26,9 @@
     .turn-item input { margin-top:2px; accent-color:var(--accent); }
     .turn-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; color:#cbd5e1; }
     .turn-role { font-weight:700; color:#a78bfa; margin-right:4px; }
+    .hint { font-size:10px; color:var(--muted); line-height:1.5; margin-top:5px; }
+    .hint code { background:#0f172a; padding:0 3px; border-radius:3px; }
+    input[type="password"] { width:100%; background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:6px; padding:5px 8px; font-size:11px; }
     .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
   </style>
 </head>
@@ -50,6 +53,11 @@
       <input id="folder" type="text" placeholder="子資料夾 (例如: AI_Chats/)">
       <input id="tags" type="text" value="ai-chat" placeholder="標籤 (逗號分隔)">
     </div>
+    <div class="row" style="margin-top:5px;">
+      <input id="restKey" type="password" placeholder="Local REST API key (可選，無長度上限)" style="flex:3;">
+      <input id="restPort" type="text" placeholder="27123" style="flex:1;">
+    </div>
+    <div class="hint">填咗 key 就直寫入 Vault，繞過 <code>obsidian://</code> 嘅長度上限（中文會脹約 7.4 倍，兩三段就爆）。需要 Obsidian 裝 <b>Local REST API</b> 並開啟「Non-encrypted (HTTP) Server」。留空則照用 <code>obsidian://</code>。</div>
     <div class="row">
       <button id="btnObs" class="btn btn-obs">📥 Obsidian</button>
       <button id="btnPdf" class="btn btn-pdf">📄 靚排版 PDF</button>

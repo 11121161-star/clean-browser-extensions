@@ -3,6 +3,8 @@ let extracted = null;
 const vaultEl = document.getElementById("vault");
 const folderEl = document.getElementById("folder");
 const tagsEl = document.getElementById("tags");
+const restKeyEl = document.getElementById("restKey");
+const restPortEl = document.getElementById("restPort");
 const platformBadge = document.getElementById("platformBadge");
 const countLabel = document.getElementById("countLabel");
 const turnsList = document.getElementById("turnsList");
@@ -17,10 +19,12 @@ function savePrefs() {
   chrome.storage.local.set({
     g2o_vault: vaultEl.value.trim(),
     g2o_folder: folderEl.value.trim(),
-    g2o_tags: tagsEl.value.trim()
+    g2o_tags: tagsEl.value.trim(),
+    g2o_rest_key: restKeyEl.value.trim(),
+    g2o_rest_port: restPortEl.value.trim()
   });
 }
-[vaultEl, folderEl, tagsEl].forEach((el) => el.addEventListener("change", savePrefs));
+[vaultEl, folderEl, tagsEl, restKeyEl, restPortEl].forEach((el) => el.addEventListener("change", savePrefs));
 
 // 在頁面內按需執行（執行完即釋放，唔會常駐）：偵測平台 → 抽取對話 → 轉 Markdown
 async function runExtraction() {
@@ -279,6 +283,33 @@ document.getElementById("selNone").addEventListener("click", () => {
   turnsList.querySelectorAll("input[type='checkbox']").forEach((c) => { c.checked = false; });
 });
 
+// Obsidian Local REST API：popup 本身就係 extension page，fetch 帶 extension origin，
+// 所以冇 Private Network Access preflight 問題，亦冇 obsidian:// 嘅 URI 長度上限。
+// 用 optional_host_permissions 按需索取，popup 一關即釋放 —— 維持 0 常駐 RAM。
+async function putToRestApi(md, fullName, key, port) {
+  if (!chrome.permissions || !chrome.permissions.request) return { ok: false, why: "此瀏覽器唔支援按需權限" };
+  let granted = false;
+  try {
+    granted = await new Promise((res) =>
+      chrome.permissions.request({ origins: ["http://127.0.0.1/*"] }, (ok) => res(!!ok)));
+  } catch (_) { granted = false; }
+  if (!granted) return { ok: false, why: "未授權 127.0.0.1" };
+
+  const path = /\.md$/i.test(fullName) ? fullName : fullName + ".md";
+  const encPath = path.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+  try {
+    const res = await fetch(`http://127.0.0.1:${port}/vault/${encPath}`, {
+      method: "PUT",
+      headers: { "Authorization": "Bearer " + key, "Content-Type": "text/markdown; charset=utf-8" },
+      body: md
+    });
+    if (!res.ok) return { ok: false, why: res.status === 401 ? "API key 唔對" : "HTTP " + res.status };
+    return { ok: true };
+  } catch (_) {
+    return { ok: false, why: "連唔上，Obsidian 未開或未啟用 HTTP server" };
+  }
+}
+
 document.getElementById("btnObs").addEventListener("click", async () => {
   savePrefs();
   const sel = getSelectedTurns();
@@ -287,19 +318,29 @@ document.getElementById("btnObs").addEventListener("click", async () => {
   const v = vaultEl.value.trim();
   const f = folderEl.value.trim().replace(/^\/+|\/+$/g, "");
   const fullName = f ? `${f}/${extracted.safeName}` : extracted.safeName;
+  const key = restKeyEl.value.trim();
+  const port = (restPortEl.value.trim().replace(/\D/g, "")) || "27123";
+
+  // ① Local REST API（無長度上限）
+  if (key) {
+    const r = await putToRestApi(md, fullName, key, port);
+    if (r.ok) return toast("✅ 已直寫入 Vault（REST API）");
+    toast("⚠️ REST 唔得（" + r.why + "），改用 obsidian:// …");
+  }
+
+  // ② obsidian:// URI（中文 percent-encoding 約脹 7.4 倍，所以設 60k 上限）
   const vaultParam = v ? `vault=${encodeURIComponent(v)}&` : "";
   const uri = `obsidian://new?${vaultParam}name=${encodeURIComponent(fullName)}&content=${encodeURIComponent(md)}`;
-  if (uri.length > 60000) {
-    downloadFile(md, `${extracted.safeName}.md`, "text/markdown;charset=utf-8");
-    return toast("⚠️ 內容過長，已自動下載 .md 避免截斷！");
+  if (uri.length <= 60000) {
+    try {
+      await chrome.tabs.create({ url: uri, active: false });
+      return toast("✅ 已寫入 Obsidian！");
+    } catch (_) { /* 落去 ③ */ }
   }
-  try {
-    await chrome.tabs.create({ url: uri, active: false });
-    toast("✅ 已寫入 Obsidian！");
-  } catch (_) {
-    downloadFile(md, `${extracted.safeName}.md`, "text/markdown;charset=utf-8");
-    toast("⚠️ 無法開啟 Obsidian，已改為下載 .md");
-  }
+
+  // ③ 下載 .md
+  downloadFile(md, `${extracted.safeName}.md`, "text/markdown;charset=utf-8");
+  toast(key ? "⚠️ REST 同 obsidian:// 都唔得，已下載 .md" : "⚠️ 內容過長，已自動下載 .md 避免截斷！");
 });
 
 document.getElementById("btnPdf").addEventListener("click", async () => {
@@ -349,10 +390,12 @@ document.getElementById("btnCopy").addEventListener("click", async () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const prefs = await chrome.storage.local.get(["g2o_vault", "g2o_folder", "g2o_tags"]);
+  const prefs = await chrome.storage.local.get(["g2o_vault", "g2o_folder", "g2o_tags", "g2o_rest_key", "g2o_rest_port"]);
   if (prefs.g2o_vault) vaultEl.value = prefs.g2o_vault;
   if (prefs.g2o_folder) folderEl.value = prefs.g2o_folder;
   if (prefs.g2o_tags) tagsEl.value = prefs.g2o_tags;
+  if (prefs.g2o_rest_key) restKeyEl.value = prefs.g2o_rest_key;
+  if (prefs.g2o_rest_port) restPortEl.value = prefs.g2o_rest_port;
 
   const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
   tab = active || null;
