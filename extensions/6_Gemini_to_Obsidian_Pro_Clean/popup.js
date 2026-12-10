@@ -29,7 +29,7 @@ async function runExtraction() {
     target: { tabId: tab.id },
     func: () => {
       const BLOCK = new Set(["div", "section", "article", "main", "header", "aside", "figure", "figcaption", "details", "summary", "dl", "dt", "dd", "center", "form", "fieldset", "address"]);
-      const SKIP = new Set(["button", "svg", "style", "script", "noscript", "template", "iframe", "canvas", "video", "audio", "select", "input", "textarea", "mat-icon", "model-thoughts-toggle", "model-thoughts", "ms-thought-chunk", "message-actions", "tts-control", "source-footnote", "sources-carousel-inline", "nav", "footer"]);
+      const SKIP = new Set(["button", "svg", "style", "script", "noscript", "template", "iframe", "canvas", "video", "audio", "select", "input", "textarea", "mat-icon", "model-thoughts-toggle", "model-thoughts", "ms-thought-chunk", "message-actions", "tts-control", "source-footnote", "sources-carousel-inline", "nav", "footer", "base-feedback-form", "follow-up", "sensitive-memories-banner", "thinking-overlay", "election-info-disclaimer", "finance-info-disclaimer", "gem-popover", "mat-menu", "gem-icon", "gem-icon-button"]);
       const MAX_DEPTH = 150;
 
       function isHidden(node) {
@@ -72,6 +72,13 @@ async function runExtraction() {
             const display = cl.contains("katex-display") || cl.contains("math-block");
             return display ? `\n$$\n${tex}\n$$\n\n` : `$${tex}$`;
           }
+        }
+
+        // 互動內容（Gemini Canvas / 圖表 / mini-app）活喺 cross-origin iframe，
+        // 任何匯出工具都讀唔到內容。留個佔位，好過靜默丟失一整段。
+        if (tag === "mini-app" || tag === "web-preview") {
+          if (!node.querySelector("iframe")) return "";
+          return "\n> [!info] Gemini 互動內容（Canvas／圖表）\n> 內容喺 cross-origin iframe，匯出工具讀唔到。原件請用 Gemini 內建分享／匯出。\n\n";
         }
 
         if (SKIP.has(tag) || isHidden(node)) return "";

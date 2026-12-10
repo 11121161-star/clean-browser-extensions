@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "6. AI Exporter Pro Clean (全平台 AI → PDF・MD・JSON・Obsidian)",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "零 cookies、零收費牆、0 常駐 RAM：支援 Gemini / AI Studio / ChatGPT / Claude / DeepSeek / Grok / Perplexity / NotebookLM / Qwen / Kimi，自由勾選段落一鍵匯出靚排版 PDF、Markdown、JSON 或直入 Obsidian。",
   "permissions": [
     "activeTab",
