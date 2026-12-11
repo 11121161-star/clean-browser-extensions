@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>💤 已休眠</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { height:100%; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+           display:flex; align-items:center; justify-content:center; padding:24px; cursor:pointer; }
+    .box { max-width:560px; text-align:center; }
+    .z { font-size:52px; line-height:1; margin-bottom:14px; }
+    h1 { font-size:17px; font-weight:700; margin-bottom:8px; word-break:break-word; }
+    .url { font-size:12px; color:var(--muted); word-break:break-all; margin-bottom:20px; }
+    .btn { display:inline-block; background:var(--accent); color:#052e22; border:none; border-radius:8px;
+           padding:10px 22px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .hint { font-size:11px; color:var(--muted); margin-top:16px; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="z">💤</div>
+    <h1 id="title">已休眠</h1>
+    <div class="url" id="url"></div>
+    <button class="btn" id="restore" type="button">↩︎ 還原呢版</button>
+    <div class="hint">
+      呢版嘅 renderer 已經釋放，唔再佔記憶體。<br>
+      撳掣、撳畫面任何位、或者撳 Enter 都可以還原。
+    </div>
+  </div>
+  <script src="park.js"></script>
+</body>
+</html>

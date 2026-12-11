@@ -1,0 +1,43 @@
+{
+  "when": "2026-12-11T20:05:00+08:00",
+  "machine": "M5 MacBook Air, 32 GiB, macOS 26.5.2",
+  "tabs": 12,
+  "settle_s": 40,
+  "method": "A 兩者關晒量基線 → B 開 Search（真 profile + 9 隻純淨插件）載入 12 條 → C 關 Search、開 Chrome（乾淨臨時 profile、零插件、零 session restore）載入同樣 12 條。Chrome 用乾淨 profile 係對 Search 不利嘅保守設定，所以呢組數字係下限。",
+  "stages": {
+    "baseline": {
+      "webkit_helper_procs": 6,
+      "webkit_helper_rss_mb": 189.8,
+      "sys_gib": 14.26
+    },
+    "search": {
+      "procs": 12,
+      "rss_mb": 976.9,
+      "rss_mb_baseline_adjusted": 787.1,
+      "sys_gib": 15.21
+    },
+    "chrome": {
+      "procs": 59,
+      "rss_mb": 6490.0,
+      "sys_gib": 17.08
+    }
+  },
+  "verdict": {
+    "rss_saving_pct": 84.9,
+    "rss_saving_pct_baseline_adjusted": 87.9,
+    "sys_delta_saving_pct": 66.3,
+    "proc_reduction_pct": 79.7
+  },
+  "real_world_snapshot": {
+    "note": "量度前嘅真實狀態：Chrome 真 profile + 53 隻插件 + ~73 分頁 vs Search 3 分頁。唔係同等分頁，只作參考。",
+    "chrome": {
+      "procs": 50,
+      "rss_mb": 5504.7
+    },
+    "search": {
+      "procs": 12,
+      "rss_mb": 1594.9
+    }
+  },
+  "target_60pct_met": true
+}

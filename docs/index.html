@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clean Browser Extensions — 6 隻 0 常駐 RAM 純淨插件（Search WebKit + Chrome MV3）</title>
-<meta name="description" content="6 隻 0 常駐分頁 RAM、零追蹤嘅瀏覽器插件：800% 音量、AI 對話匯出、全頁長截圖、劃詞翻譯。支援 macOS Search 瀏覽器同 Chrome Manifest V3，Search 一行指令安裝。">
+<title>Clean Browser Extensions — 9 隻 0 常駐 RAM 純淨插件（Search WebKit + Chrome MV3）</title>
+<meta name="description" content="9 隻 0 常駐分頁 RAM、零追蹤嘅瀏覽器插件：廣告攔截（0 行 JS）、分頁休眠、本機 AI Agent、800% 音量、AI 對話匯出、全頁長截圖、劃詞翻譯。支援 macOS Search 瀏覽器同 Chrome Manifest V3，Search 一行指令安裝。">
 <meta name="theme-color" content="#07080a">
 <meta property="og:title" content="Clean Browser Extensions — 0 常駐 RAM 純淨插件">
-<meta property="og:description" content="6 隻插件，只靠 activeTab + scripting，按需執行、用完即走。">
+<meta property="og:description" content="9 隻插件：activeTab 按需注入，或者完全無 JS 嘅靜態 declarativeNetRequest。">
 <meta property="og:image" content="assets/AppIcon.png">
 <link rel="icon" href="assets/AppIcon.png">
 <style>
@@ -218,7 +218,7 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/AppIcon.png" alt=""> Clean Extensions</a>
     <div class="links">
-      <a href="#ram">RAM 對比</a><a href="#plugins">6 隻插件</a><a href="#install">安裝</a><a href="#trust">權限</a>
+      <a href="#ram">RAM 對比</a><a href="#plugins">9 隻插件</a><a href="#install">安裝</a><a href="#trust">權限</a>
       <a class="gh" href="https://github.com/11121161-star/clean-browser-extensions">GitHub ↗</a>
     </div>
   </div>
@@ -226,11 +226,11 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
 
 <main class="wrap" id="top">
   <header class="hero">
-    <span class="pill"><i></i><span id="verBadge">6 隻插件 · Search (WebKit) + Chrome MV3</span></span>
+    <span class="pill"><i></i><span id="verBadge">9 隻插件 · Search (WebKit) + Chrome MV3</span></span>
 
     <!-- ⚡ Search 瀏覽器 1 鍵安裝（頁面頂部） -->
     <div class="install" id="topInstall">
-      <div class="install-h"><strong>⚡ Search 瀏覽器（macOS）1 鍵安裝</strong><span>貼入 Terminal，自動裝齊 6 隻並重啟</span></div>
+      <div class="install-h"><strong>⚡ Search 瀏覽器（macOS）1 鍵安裝</strong><span>貼入 Terminal，自動裝齊 9 隻並重啟</span></div>
       <div class="install-b">
         <code id="installCmd"><i>$ </i>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code>
         <button class="copy" id="copyBtn" type="button" aria-label="複製安裝指令">📋 複製指令</button>
@@ -238,16 +238,16 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
       <div class="install-f"><span>✓ <b>備份</b> installed.json</span><span>✓ SHA256 校驗</span><span>✓ 可隨時 <b>--uninstall</b></span></div>
     </div>
 
-    <h1><span class="grad">6 隻插件。<br>0 MB 常駐 RAM。</span></h1>
+    <h1><span class="grad">9 隻插件。<br>0 MB 常駐 RAM。</span></h1>
     <p class="sub">全部只用 <code>activeTab</code> + <code>scripting</code>，撳先執行、用完即走。冇常駐 content script、冇 cookies / debugger / webRequest / tabCapture，同時相容 Search（WebKit）同 Chrome Manifest V3。</p>
     <div class="cta">
-      <a class="btn p" id="dlAll" href="https://github.com/11121161-star/clean-browser-extensions/releases/latest/download/Clean_Extensions_All_6.zip">📦 1 下載齊 6 隻 (.zip)</a>
+      <a class="btn p" id="dlAll" href="https://github.com/11121161-star/clean-browser-extensions/releases/latest/download/Clean_Extensions_All.zip">📦 1 下載齊 9 隻 (.zip)</a>
       <a class="btn" href="#plugins">睇互動預覽 →</a>
       <a class="btn" href="https://github.com/11121161-star/clean-browser-extensions">💻 GitHub 原始碼</a>
     </div>
     <div class="stats">
       <div class="stat"><b data-count="0" data-suffix=" MB">0 MB</b><span>閒置分頁常駐 RAM</span></div>
-      <div class="stat"><b>~116 KB</b><span>6 隻源碼總體積（zip 約 51 KB）</span></div>
+      <div class="stat"><b>~210 KB</b><span>9 隻源碼總體積（zip 約 90 KB）</span></div>
       <div class="stat"><b>0</b><span>常駐 content script</span></div>
       <div class="stat"><b>100%</b><span>本地運行 · 零追蹤</span></div>
     </div>
@@ -286,7 +286,7 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
 
   <!-- 插件 -->
   <section id="plugins">
-    <div class="eyebrow reveal">6 Extensions</div>
+    <div class="eyebrow reveal">9 Extensions</div>
     <h2 class="reveal">揀你要嘅功能，即場試玩</h2>
     <p class="lead reveal">每張卡都係可操作嘅示範（模擬真實 popup，唔會連到你嘅分頁）。撳下載直接攞最新 Release。</p>
     <div class="filters" id="filters" role="group" aria-label="功能篩選"></div>
@@ -306,7 +306,7 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
       <ol class="steps">
         <li>打開 <b>Terminal</b>，貼入下面指令（或用頁頂嘅複製掣）。
           <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash</code><button type="button" data-copy>複製</button></div></li>
-        <li>腳本會下載 6 隻插件 → 校驗 SHA256 → 備份 <code>installed.json</code> → 寫入 <code>~/Library/Application Support/Search/Extensions/</code> → 重啟 Search。</li>
+        <li>腳本會下載 9 隻插件 → 校驗 SHA256 → 備份 <code>installed.json</code> → 寫入 <code>~/Library/Application Support/Search/Extensions/</code> → 重啟 Search。</li>
         <li>想指定版本、唔重啟或者移除：
           <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash -s -- --version v1.1.0 --no-restart</code><button type="button" data-copy>複製</button></div>
           <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/11121161-star/clean-browser-extensions/main/install-search.sh | bash -s -- --uninstall</code><button type="button" data-copy>複製</button></div></li>
@@ -314,7 +314,7 @@ footer a{color:var(--m);text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="panel" id="p-chrome">
       <ol class="steps">
-        <li>撳上方「下載齊 6 隻」，解壓。</li>
+        <li>撳上方「下載齊 9 隻」，解壓。</li>
         <li>網址列輸入 <code>chrome://extensions</code>，開右上角「開發人員模式」。</li>
         <li>撳「載入未封裝項目」，逐隻揀入面嘅插件資料夾（每隻獨立，可只裝需要嘅）。</li>
       </ol>
@@ -421,9 +421,15 @@ const P = [
   { id: 5, file: "5_GoFullPage_Pro_Clean", name: "GoFullPage Pro Clean", ver: "1.1.0", kb: "22 KB", tags: ["shot"], rep: "GoFullPage、GoFullPage BETA",
     b: ["保留頂欄、隱藏浮動列後重影底圖，拼出無重影長圖；支援內嵌捲動。", "超長頁自動分段（避開 Canvas 上限）、IndexedDB 暫存（冇 10MB 限制）。", "預覽頁一鍵 PNG、PDF、複製圖片；失敗必定還原頁面。"], perms: ["tabs"] },
   { id: 6, file: "6_Gemini_to_Obsidian_Pro_Clean", name: "AI Exporter Pro Clean", ver: "2.3.0", kb: "35 KB", tags: ["ai", "clip"], rep: "AI Exporter、匯出 Gemini、Perplexity 匯出器",
-    b: ["<b>Gemini / ChatGPT / Claude / Perplexity / DeepSeek / Grok / AI Studio / NotebookLM</b> 等，逐段勾選。", "遞歸 Markdown：保留程式碼語言、表格、清單、LaTeX 公式。", "5 種匯出：Obsidian、PDF、.md、.json、複製。", "濾走追問 / 評分列等介面雜訊；Gemini Canvas 圖表留佔位，唔會靜默丟失。", "可選 Obsidian Local REST API 直寫入 Vault：無長度上限（中文經 <code>obsidian://</code> 會脹約 7.4 倍，兩三段就爆），按需授權、popup 一關即釋放。"], perms: ["storage", "tabs"] }
+    b: ["<b>Gemini / ChatGPT / Claude / Perplexity / DeepSeek / Grok / AI Studio / NotebookLM</b> 等，逐段勾選。", "遞歸 Markdown：保留程式碼語言、表格、清單、LaTeX 公式。", "5 種匯出：Obsidian、PDF、.md、.json、複製。", "濾走追問 / 評分列等介面雜訊；Gemini Canvas 圖表留佔位，唔會靜默丟失。", "可選 Obsidian Local REST API 直寫入 Vault：無長度上限（中文經 <code>obsidian://</code> 會脹約 7.4 倍，兩三段就爆），按需授權、popup 一關即釋放。"], perms: ["storage", "tabs"] },
+  { id: 7, file: "7_Clean_AdShield_DNR", name: "Clean AdShield DNR", ver: "1.0.0", kb: "30 KB", tags: ["block"], rep: "AdBlock (6.2 MB)、Adblock for Youtube™、AdGuard",
+    b: ["<b>0 行常駐 JS</b>：攔截全交俾 WebKit 原生 declarativeNetRequest 引擎。", "<b>0 host 權限</b>：純靜態 block 規則唔需要存取網站資料。", "21 條規則覆蓋 145 個廣告／追蹤網域，4 組可獨立開關；只攔第三方，唔攔 main_frame。"], perms: ["declarativeNetRequest"] },
+  { id: 8, file: "8_Hermes_Search_Bridge", name: "Hermes Search Bridge", ver: "1.0.0", kb: "34 KB", tags: ["ai", "tools"], rep: "原版 Hermes Agent（debugger CDP + &lt;all_urls&gt; + 常駐 worker）",
+    b: ["剷走 <code>debugger</code>、<code>&lt;all_urls&gt;</code>、background worker、每頁注入嘅 overlay。", "網絡只准去 <code>127.0.0.1:8765 / :8645</code>，零對外連線。", "全部邏輯住喺 popup，關咗即刻釋放記憶體。"], perms: ["storage", "tabs"] },
+  { id: 9, file: "9_Clean_Tab_Diet", name: "Clean Tab Diet", ver: "1.0.0", kb: "32 KB", tags: ["tools"], rep: "The Great Suspender 類休眠插件、duplicate-tab 清理插件",
+    b: ["一鍵休眠非當前分頁；WebKit 冇 <code>tabs.discard</code> 就自動用 park 頁回收 renderer。", "重複分頁清理會先剝走 utm_* / fbclid 等追蹤參數先比對。", "Session 快照 → Obsidian Markdown（可直送 Local REST API）。"], perms: ["tabs", "storage"] }
 ];
-const FILTERS = [["all", "全部"], ["media", "🔊 影音"], ["clip", "📝 剪藏"], ["ai", "🤖 AI 對話"], ["shot", "📸 截圖"], ["read", "🌐 閱讀翻譯"], ["tools", "🛠️ 網頁工具"]];
+const FILTERS = [["all", "全部"], ["media", "🔊 影音"], ["clip", "📝 剪藏"], ["ai", "🤖 AI 對話"], ["shot", "📸 截圖"], ["read", "🌐 閱讀翻譯"], ["tools", "🛠️ 網頁工具"], ["block", "🛡️ 廣告攔截"]];
 
 /* ---------- 互動預覽 ---------- */
 const barHtml = (title) => `<div class="pv"><div class="pv-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="pv-b">`;
@@ -521,6 +527,85 @@ const PV = {
     $$("[data-pl]", el).forEach((b) => b.addEventListener("click", () => { pl = b.dataset.pl; $$("[data-pl]", el).forEach((x) => x.classList.toggle("on", x === b)); draw(); t.textContent = `已偵測平台：${pl}`; }));
     $$("[data-x]", el).forEach((b) => b.addEventListener("click", () => { const n = $$("input:checked", tu).length; t.textContent = n ? `✅ 示範：已匯出 ${n} 段 → ${b.dataset.x}` : "請至少勾選 1 段對話"; }));
     draw();
+  },
+  7(el) {
+    const SETS = [
+      ["ads", "廣告投放網域", 70, true], ["trackers", "追蹤與畫面錄影", 71, true],
+      ["youtube", "YouTube 廣告端點", 12, true], ["aggressive", "進階（預設關）", 6, false],
+    ];
+    el.innerHTML = barHtml("Clean AdShield DNR") + `
+      <div data-sets></div>
+      <div class="row sb"><span>已啟用規則組</span><span class="big" data-n></span></div>
+      <div class="row sb"><span>常駐 JS</span><span class="big">0 行</span></div>
+      <div class="toast"></div></div></div>`;
+    const wrap = $("[data-sets]", el), n = $("[data-n]", el), t = $(".toast", el);
+    const on = new Set(SETS.filter((s) => s[3]).map((s) => s[0]));
+    const draw = () => {
+      wrap.innerHTML = SETS.map(([id, label, cnt]) =>
+        `<div class="row sb"><span><b>${label}</b> <small>${cnt} 項</small></span>
+         <button class="mini ${on.has(id) ? "on" : ""}" data-rs="${id}">${on.has(id) ? "開" : "關"}</button></div>`).join("");
+      n.textContent = `${on.size} / ${SETS.length}`;
+      $$("[data-rs]", el).forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.rs;
+        on.has(id) ? on.delete(id) : on.add(id);
+        t.textContent = `示範：${id} 已${on.has(id) ? "開啟" : "關閉"}（真實版即時生效，唔使重啟）`;
+        draw();
+      }));
+    };
+    draw();
+  },
+  8(el) {
+    el.innerHTML = barHtml("Hermes Search Bridge") + `
+      <div class="row sb"><span>本機橋接</span><span class="big" data-h>127.0.0.1:8765</span></div>
+      <div class="row"><button class="mini on" data-m="bridge">Bridge :8765</button><button class="mini" data-m="proxy">Proxy :8645</button></div>
+      <div class="turns" data-log></div>
+      <div class="row"><button class="mini" data-go>▶️ 行一次示範</button></div>
+      <div class="toast"></div></div></div>`;
+    const log = $("[data-log]", el), t = $(".toast", el), h = $("[data-h]", el);
+    const STEPS = [
+      ["擷取頁面", "activeTab 按需注入一次，抽標題、內文同可互動元素索引"],
+      ["問本機模型", "POST 127.0.0.1 → 回 {thought, action, params}"],
+      ["執行動作", "click / type / scroll，全部用元素編號"],
+      ["完成", "出摘要；關咗 popup 即刻釋放記憶體"],
+    ];
+    $$("[data-m]", el).forEach((b) => b.addEventListener("click", () => {
+      $$("[data-m]", el).forEach((x) => x.classList.toggle("on", x === b));
+      h.textContent = b.dataset.m === "proxy" ? "127.0.0.1:8645" : "127.0.0.1:8765";
+    }));
+    $("[data-go]", el).addEventListener("click", () => {
+      log.innerHTML = ""; t.textContent = "";
+      STEPS.forEach(([title, desc], i) => setTimeout(() => {
+        const d = document.createElement("div"); d.className = "turn";
+        d.innerHTML = `<small>[${i + 1}]</small><span><b>${title}</b> — ${desc}</span>`;
+        log.appendChild(d);
+        if (i === STEPS.length - 1) t.textContent = "✅ 示範完畢（零對外連線）";
+      }, i * 520));
+    });
+  },
+  9(el) {
+    el.innerHTML = barHtml("Clean Tab Diet") + `
+      <div class="row sb"><span>分頁總數</span><span class="big" data-tot>18</span></div>
+      <div class="row sb"><span>重複分頁</span><span class="big" data-dup>4</span></div>
+      <div class="row sb"><span>已休眠</span><span class="big" data-slp>0</span></div>
+      <div class="tabgrid" data-tg></div>
+      <div class="row"><button class="mini" data-a="sleep">💤 休眠非當前</button><button class="mini" data-a="dup">🧹 清重複</button><button class="mini" data-a="md">📸 → Obsidian</button><button class="mini" data-a="reset">↺ 重設</button></div>
+      <div class="toast"></div></div></div>`;
+    const tg = $("[data-tg]", el), t = $(".toast", el);
+    let tot = 18, dup = 4, slp = 0;
+    const sync = () => {
+      $("[data-tot]", el).textContent = tot; $("[data-dup]", el).textContent = dup; $("[data-slp]", el).textContent = slp;
+      tg.innerHTML = "<i></i>".repeat(tot);
+      $$("i", tg).forEach((b, i) => { if (i >= tot - slp) b.style.opacity = ".3"; });
+    };
+    $$("[data-a]", el).forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.a;
+      if (a === "sleep") { slp = tot - 1; t.textContent = `示範：已休眠 ${slp} 個分頁，renderer 記憶體交還系統`; }
+      if (a === "dup") { tot -= dup; slp = Math.min(slp, tot - 1); dup = 0; t.textContent = "示範：已關閉重複分頁（比對前已剝走 utm_* / fbclid）"; }
+      if (a === "md") { t.textContent = `示範：${tot} 個分頁已寫成 Markdown，送入 Obsidian`; }
+      if (a === "reset") { tot = 18; dup = 4; slp = 0; t.textContent = ""; }
+      sync();
+    }));
+    sync();
   }
 };
 

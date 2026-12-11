@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "google-analytics.com",
+        "analytics.google.com",
+        "ssl.google-analytics.com",
+        "amplitude.com",
+        "api.amplitude.com",
+        "api2.amplitude.com",
+        "posthog.com",
+        "i.posthog.com",
+        "hotjar.com",
+        "hotjar.io",
+        "segment.com",
+        "segment.io",
+        "cdn.segment.com",
+        "mixpanel.com",
+        "fullstory.com",
+        "logrocket.com",
+        "logrocket.io",
+        "lr-ingest.io",
+        "smartlook.com",
+        "clarity.ms",
+        "mouseflow.com",
+        "inspectlet.com",
+        "crazyegg.com",
+        "quantserve.com",
+        "quantcount.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "scorecardresearch.com",
+        "chartbeat.com",
+        "chartbeat.net",
+        "branch.io",
+        "appsflyer.com",
+        "adjust.com",
+        "adjust.io",
+        "kochava.com",
+        "singular.net",
+        "app.link",
+        "mc.yandex.ru",
+        "metrika.yandex.ru",
+        "hm.baidu.com",
+        "cnzz.com",
+        "umeng.com",
+        "umengcloud.com",
+        "talkingdata.com",
+        "krxd.net",
+        "exelator.com",
+        "adsymptotic.com",
+        "demdex.net",
+        "everesttech.net",
+        "omtrdc.net",
+        "rlcdn.com",
+        "tapad.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "bluekai.com",
+        "mathtag.com",
+        "agkn.com",
+        "eyeota.net",
+        "crwdcntrl.net",
+        "sitescout.com",
+        "simpli.fi",
+        "ipredictive.com",
+        "bugsnag-notify.com",
+        "heapanalytics.com",
+        "statcounter.com",
+        "matomo.cloud",
+        "plausible.io",
+        "mparticle.com",
+        "tealiumiq.com",
+        "optimizely.com",
+        "vwo.com",
+        "visualwebsiteoptimizer.com",
+        "braze.com",
+        "iterable.com",
+        "customer.io",
+        "intercomcdn.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  }
+]

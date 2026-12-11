@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>Hermes Search Bridge</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#a78bfa; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:380px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; }
+    .pill { font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--border); color:var(--muted); cursor:pointer; }
+    .pill.ok { background:rgba(52,211,153,.18); color:#34d399; border-color:rgba(52,211,153,.4); }
+    .pill.bad { background:rgba(248,113,113,.18); color:#f87171; border-color:rgba(248,113,113,.4); }
+    .tabs { display:flex; gap:5px; margin-bottom:8px; }
+    .tab { flex:1; background:#0f172a; border:1px solid var(--border); border-radius:6px; padding:5px; font-size:11px; font-weight:600; color:var(--muted); cursor:pointer; }
+    .tab.active { background:var(--accent); border-color:var(--accent); color:#1e1b4b; }
+    .panel { display:none; } .panel.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    .row { display:flex; gap:5px; margin-top:5px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 4px; font-size:11px; font-weight:600; cursor:pointer; }
+    .btn:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#1e1b4b; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn.stop:hover { background:#f87171; border-color:#f87171; color:#450a0a; }
+    input, textarea, select { width:100%; background:#0f172a; color:#e2e8f0; border:1px solid var(--border); border-radius:6px; padding:6px; font-size:11px; font-family:inherit; }
+    textarea { font-family:ui-monospace,SFMono-Regular,monospace; resize:vertical; }
+    .fld { margin-bottom:6px; }
+    .fld > span { display:block; font-size:10px; color:var(--muted); margin-bottom:3px; }
+    .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .chip { font-size:10px; background:#0f172a; border:1px solid var(--border); border-radius:999px; padding:3px 8px; cursor:pointer; color:var(--muted); }
+    .chip:hover { border-color:var(--accent); color:var(--text); }
+    .log { max-height:210px; overflow-y:auto; margin-top:6px; }
+    .step { border-left:2px solid var(--border); padding:5px 0 5px 8px; margin-bottom:5px; }
+    .step.done { border-color:#34d399; } .step.error { border-color:#f87171; }
+    .step-h { font-size:11px; font-weight:600; }
+    .step-d { font-size:10px; color:var(--muted); margin-top:2px; line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+    .empty { font-size:10px; color:var(--muted); text-align:center; padding:10px; }
+    .tabinfo { font-size:10px; color:var(--muted); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .toast { font-size:11px; color:#34d399; text-align:center; min-height:16px; margin-top:4px; }
+    .note { font-size:10px; color:var(--muted); line-height:1.5; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">🌉 Hermes Search Bridge</div>
+    <span id="health" class="pill">檢查中…</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="agent" type="button">Agent</button>
+    <button class="tab" data-tab="page" type="button">讀頁面</button>
+    <button class="tab" data-tab="set" type="button">設定</button>
+  </div>
+
+  <div id="panel-agent" class="panel active">
+    <div class="card">
+      <div class="tabinfo" id="tabinfo">—</div>
+      <div class="label">🎯 目標</div>
+      <textarea id="goal" rows="2" placeholder="例如：搵出呢版講咗咩規格，整理成重點"></textarea>
+      <div class="chips">
+        <span class="chip" data-goal="總結呢版嘅重點，用廣東話列 5 點">總結重點</span>
+        <span class="chip" data-goal="搵出頁面入面所有外部連結同佢哋嘅用途">抽連結</span>
+        <span class="chip" data-goal="將呢版主要內容轉成 Obsidian Markdown">轉 Markdown</span>
+      </div>
+      <div class="row">
+        <button id="run" class="btn" type="button">▶️ 執行</button>
+        <button id="stop" class="btn stop" type="button" disabled>⏹ 停止</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">🪜 步驟</div>
+      <div id="log" class="log"><div class="empty">未開始</div></div>
+    </div>
+  </div>
+
+  <div id="panel-page" class="panel">
+    <div class="card">
+      <div class="label">📄 按需讀取當前分頁（activeTab，唔會常駐）</div>
+      <div class="row">
+        <button id="snap" class="btn" type="button">🔍 擷取頁面快照</button>
+        <button id="copy" class="btn" type="button">📋 複製</button>
+      </div>
+      <div id="snapout" class="log"><div class="empty">未擷取</div></div>
+    </div>
+  </div>
+
+  <div id="panel-set" class="panel">
+    <div class="card">
+      <div class="label">⚙️ 本機端點</div>
+      <div class="fld"><span>模式</span>
+        <select id="mode">
+          <option value="hermes_bridge">Hermes Bridge (127.0.0.1:8765)</option>
+          <option value="hermes_proxy">Hermes Proxy (127.0.0.1:8645)</option>
+          <option value="custom">自訂</option>
+        </select>
+      </div>
+      <div class="fld"><span>端點 URL</span><input id="url" type="text" placeholder="http://127.0.0.1:8765/v1/chat/completions"></div>
+      <div class="fld"><span>模型</span><input id="model" type="text" placeholder="hermes-agent"></div>
+      <div class="fld"><span>API Key（本機通常留空）</span><input id="key" type="password" placeholder=""></div>
+      <div class="fld"><span>最多步數</span><input id="steps" type="number" min="1" max="30" value="10"></div>
+      <div class="fld"><span>System prompt 補充（可留空）</span><textarea id="sys" rows="3" placeholder=""></textarea></div>
+      <div class="row"><button id="save" class="btn" type="button">💾 儲存</button></div>
+      <div id="toast" class="toast"></div>
+    </div>
+    <div class="card">
+      <div class="label">🔒 點解安全</div>
+      <div class="note">
+        呢個版本相對原版 Hermes Chrome 插件<b>剷走晒</b>：<code>debugger</code>（CDP）、
+        <code>&lt;all_urls&gt;</code> host 權限、常駐 background service worker、
+        每版都注入嘅 <code>overlay.js</code> content script。<br><br>
+        改為：只喺你撳插件掣嗰刻用 <code>activeTab</code> 按需注入一次，
+        網絡只准去 <code>127.0.0.1</code>。Search (WebKit) 無 <code>captureVisibleTab</code>，
+        所以呢度係<b>純文字 Agent</b>，唔做視覺截圖。
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

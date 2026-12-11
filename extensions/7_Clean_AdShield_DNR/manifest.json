@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "7. Clean AdShield DNR (廣告・追蹤攔截・0 JS)",
+  "version": "1.0.0",
+  "description": "純靜態 declarativeNetRequest：21 條規則覆蓋 145 個廣告／追蹤網域同 14 條 YouTube 廣告端點，0 行常駐 JS、0 host 權限、0 常駐 RAM。取代要 webRequest + <all_urls> 嘅 6 MB 商店廣告插件。",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules/ads.json"
+      },
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      },
+      {
+        "id": "youtube",
+        "enabled": true,
+        "path": "rules/youtube.json"
+      },
+      {
+        "id": "aggressive",
+        "enabled": false,
+        "path": "rules/aggressive.json"
+      }
+    ]
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "開關 Clean AdShield"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clean AdShield DNR",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

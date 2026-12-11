@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adnxs.com",
+        "adnxs-simple.com",
+        "adsrvr.org",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "openx.net",
+        "casalemedia.com",
+        "criteo.com",
+        "criteo.net",
+        "taboola.com",
+        "outbrain.com",
+        "smartadserver.com",
+        "33across.com",
+        "sharethrough.com",
+        "teads.tv",
+        "bidswitch.net",
+        "districtm.io",
+        "lijit.com",
+        "gumgum.com",
+        "sovrn.com",
+        "media.net",
+        "zedo.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "revcontent.com",
+        "mgid.com",
+        "propellerads.com",
+        "popads.net",
+        "adcash.com",
+        "exoclick.com",
+        "trafficjunky.com",
+        "adform.net",
+        "improvedigital.com",
+        "triplelift.com",
+        "yieldmo.com",
+        "indexww.com",
+        "contextweb.com",
+        "bidr.io",
+        "stickyadstv.com",
+        "spotxchange.com",
+        "springserve.com",
+        "unrulymedia.com",
+        "adroll.com",
+        "adsafeprotected.com",
+        "moatads.com",
+        "doubleverify.com",
+        "amazon-adsystem.com",
+        "advertising.com",
+        "yieldlab.net"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adscale.de",
+        "ad-delivery.net",
+        "adkernel.com",
+        "adtelligent.com",
+        "onetag-sys.com",
+        "pbstck.com",
+        "confiant-integrations.net",
+        "servenobid.com",
+        "smaato.net",
+        "mopub.com",
+        "inmobi.com",
+        "vungle.com",
+        "applovin.com",
+        "unityads.unity3d.com",
+        "chartboost.com",
+        "ironsrc.com",
+        "supersonicads.com",
+        "tapjoy.com",
+        "startapp.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "font",
+        "media",
+        "stylesheet",
+        "object",
+        "ping",
+        "csp_report",
+        "other"
+      ]
+    }
+  }
+]

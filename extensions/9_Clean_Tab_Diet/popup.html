@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <title>Clean Tab Diet</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:360px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,sans-serif; padding:12px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .title { font-size:13px; font-weight:700; }
+    .badge { font-size:10px; background:rgba(52,211,153,.18); color:var(--accent); padding:2px 6px; border-radius:999px; border:1px solid rgba(52,211,153,.4); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:10px; margin-bottom:8px; }
+    .label { font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    .row { display:flex; gap:5px; margin-top:5px; }
+    .btn { flex:1; background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 4px; font-size:11px; font-weight:600; cursor:pointer; }
+    .btn:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#052e22; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn.warn:hover { background:#fbbf24; border-color:#fbbf24; color:#422006; }
+    .stat { display:flex; justify-content:space-between; font-size:11px; padding:3px 0; }
+    .stat b { font-variant-numeric:tabular-nums; }
+    input { width:100%; background:#0f172a; color:#e2e8f0; border:1px solid var(--border); border-radius:6px; padding:6px; font-size:11px; }
+    .fld { margin-bottom:6px; }
+    .fld > span { display:block; font-size:10px; color:var(--muted); margin-bottom:3px; }
+    .list { max-height:150px; overflow-y:auto; margin-top:6px; }
+    .item { font-size:10px; color:var(--muted); padding:3px 0; border-bottom:1px solid rgba(51,65,85,.5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .item:last-child { border-bottom:none; }
+    .toast { font-size:11px; color:var(--accent); text-align:center; min-height:16px; margin-top:6px; line-height:1.4; }
+    .toast.err { color:#f87171; }
+    .note { font-size:10px; color:var(--muted); line-height:1.5; }
+    details > summary { font-size:11px; color:var(--muted); cursor:pointer; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">🥗 Clean Tab Diet</div>
+    <span class="badge" id="mode">—</span>
+  </div>
+
+  <div class="card">
+    <div class="stat"><span>分頁總數</span><b id="stTotal">—</b></div>
+    <div class="stat"><span>重複分頁</span><b id="stDup">—</b></div>
+    <div class="stat"><span>可休眠（非當前）</span><b id="stIdle">—</b></div>
+  </div>
+
+  <div class="card">
+    <div class="label">💤 休眠閒置分頁</div>
+    <div class="row">
+      <button id="sleepOther" class="btn" type="button">休眠全部非當前分頁</button>
+    </div>
+    <div class="row">
+      <button id="wakeAll" class="btn warn" type="button">喚醒全部已 park 分頁</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">🧹 清理重複分頁</div>
+    <div class="row">
+      <button id="scanDup" class="btn" type="button">掃描</button>
+      <button id="killDup" class="btn warn" type="button" disabled>關閉重複</button>
+    </div>
+    <div id="dupList" class="list"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">📸 Session 快照 → Obsidian Markdown</div>
+    <div class="row">
+      <button id="toObs" class="btn" type="button">送入 Obsidian</button>
+      <button id="dl" class="btn" type="button">下載 .md</button>
+      <button id="cp" class="btn" type="button">複製</button>
+    </div>
+    <details style="margin-top:8px">
+      <summary>Obsidian Local REST API 設定</summary>
+      <div style="margin-top:6px">
+        <div class="fld"><span>端點</span><input id="obsUrl" type="text" placeholder="https://127.0.0.1:27124"></div>
+        <div class="fld"><span>API Key</span><input id="obsKey" type="password" placeholder=""></div>
+        <div class="fld"><span>存入資料夾（vault 內相對路徑）</span><input id="obsDir" type="text" placeholder="local notes"></div>
+        <div class="row"><button id="saveObs" class="btn" type="button">💾 儲存設定</button></div>
+      </div>
+    </details>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

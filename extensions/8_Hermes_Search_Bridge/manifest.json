@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "8. Hermes Search Bridge (本機 AI Agent・按需注入)",
+  "version": "1.0.0",
+  "description": "Hermes / 任何 OpenAI 相容本機模型直駁 Search 瀏覽器：零 debugger、零 CDP、零 background、零常駐 content script。只連 127.0.0.1 本機橋接，唔會外發任何資料。關咗 popup 即刻釋放全部記憶體。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "http://127.0.0.1:8645/*",
+    "http://localhost:8765/*",
+    "http://localhost:8645/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "description": "開 Hermes Agent"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hermes Search Bridge",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

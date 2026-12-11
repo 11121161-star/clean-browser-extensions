@@ -5,11 +5,12 @@
 #
 # 選項（用 bash -s -- 傳入）：
 #   --version vX.Y.Z   安裝指定 Release（預設 latest）
+#   --local            由本 repo 嘅 extensions/ 直接裝（開發用，唔上網）
 #   --no-restart       安裝後唔重啟 Search
-#   --uninstall        移除呢 6 隻插件並更新 installed.json
+#   --uninstall        移除呢 9 隻插件並更新 installed.json
 #   --help             顯示說明
 #
-# 做啲乜：下載全部 6 隻插件 → （如有）核對 SHA256 → 備份 installed.json →
+# 做啲乜：下載全部 9 隻插件 → （如有）核對 SHA256 → 備份 installed.json →
 #         複製到 ~/Library/Application Support/Search/Extensions/ → 更新 installed.json → 重啟 Search
 set -euo pipefail
 
@@ -19,11 +20,13 @@ main() {
   local VERSION="latest"
   local RESTART=1
   local UNINSTALL=0
+  local LOCAL=0
   local SEARCH_DIR="${SEARCH_EXT_DIR:-$HOME/Library/Application Support/Search/Extensions}"
 
   while [ $# -gt 0 ]; do
     case "$1" in
       --version) VERSION="${2:-}"; [ -n "$VERSION" ] || { echo "❌ --version 需要版本號，例如 v1.1.0"; return 1; }; shift 2 ;;
+      --local) LOCAL=1; shift ;;
       --no-restart) RESTART=0; shift ;;
       --uninstall) UNINSTALL=1; shift ;;
       -h|--help) sed -n '2,14p' "${BASH_SOURCE[0]:-$0}" 2>/dev/null | sed 's/^# \{0,1\}//' || true; return 0 ;;
@@ -54,15 +57,22 @@ main() {
   mkdir -p "$SEARCH_DIR"
   local INSTALLED_JSON="$SEARCH_DIR/installed.json"
 
-  if [ "$UNINSTALL" -eq 0 ]; then
-    echo "📦 正在下載全部 6 隻 0 常駐 RAM 純淨插件（${VERSION}）..."
-    curl -fL --retry 3 --connect-timeout 15 -sS "$BASE/Clean_Extensions_All_6.zip" -o "$TMP_DIR/all.zip" </dev/null \
-      || { echo "❌ 下載失敗，請檢查網絡或版本號：$BASE/Clean_Extensions_All_6.zip"; return 1; }
+  if [ "$UNINSTALL" -eq 0 ] && [ "$LOCAL" -eq 1 ]; then
+    local REPO_EXT
+    REPO_EXT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/extensions"
+    [ -d "$REPO_EXT" ] || { echo "❌ --local 要喺 repo 入面跑，搵唔到 $REPO_EXT"; return 1; }
+    echo "📂 本機模式：由 $REPO_EXT 直接安裝（唔上網）"
+    mkdir -p "$TMP_DIR/unpacked"
+    cp -R "$REPO_EXT/." "$TMP_DIR/unpacked/"
+  elif [ "$UNINSTALL" -eq 0 ]; then
+    echo "📦 正在下載全部 9 隻 0 常駐 RAM 純淨插件（${VERSION}）..."
+    curl -fL --retry 3 --connect-timeout 15 -sS "$BASE/Clean_Extensions_All.zip" -o "$TMP_DIR/all.zip" </dev/null \
+      || { echo "❌ 下載失敗，請檢查網絡或版本號：$BASE/Clean_Extensions_All.zip"; return 1; }
 
     # 校驗碼：Release 有附 SHA256SUMS.txt 就必須核對通過
     if curl -fsL --retry 2 --connect-timeout 15 "$BASE/SHA256SUMS.txt" -o "$TMP_DIR/SHA256SUMS.txt" </dev/null 2>/dev/null; then
       local expected actual
-      expected="$(awk '$2 == "Clean_Extensions_All_6.zip" || $2 == "*Clean_Extensions_All_6.zip" {print $1}' "$TMP_DIR/SHA256SUMS.txt")"
+      expected="$(awk '$2 == "Clean_Extensions_All.zip" || $2 == "*Clean_Extensions_All.zip" {print $1}' "$TMP_DIR/SHA256SUMS.txt")"
       actual="$(shasum -a 256 "$TMP_DIR/all.zip" | awk '{print $1}')"
       if [ -n "$expected" ] && [ "$expected" != "$actual" ]; then
         echo "❌ SHA256 校驗唔符，已中止安裝（檔案可能損毀或被更改）。"
@@ -98,6 +108,9 @@ EXTS = [
     ("4_Clean_Reader_Capture",         "agycleanreadercapture00000000004"),
     ("5_GoFullPage_Pro_Clean",         "agygofullpageproclean00000000005"),
     ("6_Gemini_to_Obsidian_Pro_Clean", "agygeminitoobsidianpro0000000006"),
+    ("7_Clean_AdShield_DNR",           "agycleanadshielddnr0000000000007"),
+    ("8_Hermes_Search_Bridge",         "agyhermessearchbridge00000000008"),
+    ("9_Clean_Tab_Diet",               "agycleantabdiet000000000000009"),
 ]
 OUR_IDS = {eid for _, eid in EXTS}
 
@@ -143,8 +156,11 @@ for folder, eid in EXTS:
         sys.exit("❌ %s 違反 0 常駐 RAM / 低權限原則，已中止。" % folder)
 
     sites = ["site:" + h for h in mf.get("host_permissions", [])]
-    if "site:<all_urls>" not in sites:
-        sites.append("site:<all_urls>")  # 保持 activeTab + scripting 喺 Search 內可對任何頁面按需注入
+    # 只有「按需注入型」（activeTab + scripting）先需要 site:<all_urls>，
+    # 咁 Search 先准佢喺你撳掣嗰陣對任何頁面注入一次。
+    # 純靜態 DNR（7 號）同純 tabs（9 號）唔需要，亦唔應該攞——攞咗就係白白擴大攻擊面。
+    if {"activeTab", "scripting"} <= set(perms) and "site:<all_urls>" not in sites:
+        sites.append("site:<all_urls>")
 
     # 同步一份乾淨未封裝來源資料夾（供 Search 內「Reload from its folder」按鈕隨時重載）
     unpacked_root = os.path.expanduser("~/Downloads/Clean_Extensions")
@@ -198,9 +214,9 @@ PYEOF
   fi
 
   if [ "$UNINSTALL" -eq 1 ]; then
-    echo "✅ 完成！已移除 6 隻純淨插件。"
+    echo "✅ 完成！已移除 9 隻純淨插件。"
   else
-    echo "✅ 完成！6 隻 0 常駐 RAM 純淨插件已裝入 Search 瀏覽器。"
+    echo "✅ 完成！9 隻 0 常駐 RAM 純淨插件已裝入 Search 瀏覽器。"
   fi
 }
 
